@@ -1,0 +1,215 @@
+# Questions and answers for the "Choose an agile approach" tool at /agile/.
+# Each question is its own page: /agile/<key>/.
+# "points" says how much each answer counts towards each approach.
+# "why" is shown on the result page when that answer supports the recommendation.
+# Approaches are listed under "approaches" further down.
+
+questions:
+  - key: phase
+    title: "Which phase is your service in?"
+    hint: "These are the phases in the GOV.UK Service Manual."
+    options:
+      - value: discovery
+        text: "Discovery"
+        points: { leanux: 3, kanban: 1 }
+        why: "In discovery you are learning about a problem, not building a service yet."
+      - value: alpha
+        text: "Alpha"
+        points: { leanux: 2, scrum: 1, kanban: 1 }
+        why: "In alpha you are testing ideas with prototypes."
+      - value: beta
+        text: "Beta"
+        points: { scrum: 3, scrumban: 1 }
+        why: "In beta you are building a real service towards clear goals."
+      - value: live
+        text: "Live"
+        points: { kanban: 2, scrumban: 2, scrum: 1 }
+        why: "A live service mixes improvements with support and fixes."
+      - value: none
+        text: "It does not follow these phases"
+        hint: "For example, an internal tool or a platform."
+        points: {}
+
+  - key: work
+    title: "What is most of the team's work like?"
+    options:
+      - value: planned
+        text: "Building new features towards a goal"
+        points: { scrum: 3 }
+        why: "Your work is planned and builds towards a goal, which suits fixed-length sprints."
+      - value: reactive
+        text: "Requests that arrive without warning"
+        hint: "For example, support, fixes or operational work."
+        points: { kanban: 3, scrumban: 1 }
+        why: "Your work arrives without warning, so a continuous flow suits it better than sprints."
+      - value: mix
+        text: "A mix of planned and unplanned work"
+        points: { scrumban: 3, kanban: 1 }
+        why: "Your work is a mix of planned and unplanned, so you need some planning and some room for interruptions."
+      - value: learning
+        text: "Research, prototypes and testing ideas"
+        points: { leanux: 3, kanban: 1 }
+        why: "Your work is mostly learning, so short test-and-learn cycles matter more than delivery plans."
+
+  - key: teams
+    title: "How many teams work on the same product or service?"
+    options:
+      - value: "1"
+        text: "1 team"
+        points: { safe: -6, less: -6 }
+        why: "One team does not need a scaled framework."
+      - value: "2-3"
+        text: "2 or 3 teams"
+        points: { less: 2, scrum: 1, safe: -3 }
+        why: "A few teams on one product can share one backlog without heavy extra process."
+      - value: "4-8"
+        text: "4 to 8 teams"
+        points: { less: 10, safe: 3 }
+        why: "Several teams on one product need a shared way to plan and fit their work together."
+      - value: "9+"
+        text: "9 or more teams"
+        points: { safe: 12, less: 7 }
+        why: "Many teams on one product need a clear structure for planning and dependencies."
+
+  - key: priorities
+    title: "How often do the team's priorities change?"
+    options:
+      - value: rarely
+        text: "Every month or less often"
+        points: { scrum: 1 }
+        why: "Your priorities are stable, so you can plan a few weeks ahead."
+      - value: weeks
+        text: "Every few weeks"
+        points: { scrum: 2, scrumban: 1 }
+        why: "Your priorities change every few weeks, which fits sprints of 1 or 2 weeks."
+      - value: weekly
+        text: "Every week or more often"
+        points: { kanban: 3, scrumban: 1, scrum: -1 }
+        why: "Your priorities change often, so you need to change what is next at any time."
+
+  - key: governance
+    title: "How is the work approved and checked?"
+    options:
+      - value: standard
+        text: "Mostly through service assessments against the Service Standard"
+        points: {}
+      - value: gates
+        text: "Mostly through business cases and stage gates"
+        hint: "For example, a major project in the Government Major Projects Portfolio, or PRINCE2."
+        points: { governance: 2 }
+      - value: both
+        text: "Both"
+        points: { governance: 2 }
+      - value: unsure
+        text: "I do not know"
+        points: {}
+
+  - key: experience
+    title: "How much experience does the team have of working in an agile way?"
+    options:
+      - value: new
+        text: "Little or none"
+        points: { scrum: 2, kanban: 1, less: -2, safe: -1 }
+        why: "The team is new to agile, so clear roles and regular events will help."
+      - value: some
+        text: "Some"
+        points: { scrumban: 1 }
+      - value: lots
+        text: "A lot"
+        points: { kanban: 1, less: 1, scrumban: 1 }
+        why: "The team is experienced, so it can use a lighter approach that relies on its own discipline."
+
+  - key: people
+    title: "Do people work full-time in the team?"
+    options:
+      - value: dedicated
+        text: "Yes, everyone works full-time in the team"
+        points: { scrum: 2, less: 1, xp: 1 }
+        why: "The team is stable and full-time, so it can commit to a sprint goal together."
+      - value: mostly
+        text: "Most people do, some are shared with other work"
+        points: { scrumban: 1 }
+      - value: shared
+        text: "No, most people are shared across several pieces of work"
+        points: { kanban: 3, scrum: -2 }
+        why: "People are shared across work, so a sprint commitment is hard to keep. Limiting work in progress helps more."
+
+  - key: code
+    title: "How much software does the team write?"
+    options:
+      - value: lots
+        text: "A lot, and it releases often"
+        points: { xp: 3 }
+      - value: some
+        text: "Some"
+        points: { xp: 1 }
+      - value: little
+        text: "Little or none"
+        hint: "For example, mostly content, policy, research or configuration."
+        points: { xp: -3 }
+
+# The approaches. "main: true" can be the recommendation.
+# The others are added to it when they score high enough.
+approaches:
+  - key: scrum
+    main: true
+    name: "Scrum"
+    summary: "One team works in fixed sprints, usually 1 or 2 weeks long. Each sprint has a goal, planning, a daily stand-up, a review and a retrospective."
+    good: "A stable team building towards a goal, with priorities that change every few weeks."
+    watch: "Do not let sprints become mini deadlines. If work keeps interrupting the sprint, look at Kanban or Scrumban."
+    link: "https://scrumguides.org/scrum-guide.html"
+    linktext: "The Scrum Guide"
+  - key: kanban
+    main: true
+    name: "Kanban"
+    summary: "Work flows continuously across a board. The team limits how much it works on at once and pulls new work when it has space."
+    good: "Support, operations and live services, where priorities change often and work arrives without warning."
+    watch: "Without sprints, it is easy to lose sight of goals. Hold regular reviews and retrospectives anyway."
+    link: "https://kanban.university/kanban-guide/"
+    linktext: "The Kanban Guide"
+  - key: scrumban
+    main: true
+    name: "Scrumban"
+    summary: "Scrum events, such as planning and retrospectives, with a Kanban board and limits on work in progress."
+    good: "Teams with a mix of planned features and unplanned work, often in late beta or live."
+    watch: "Agree as a team which parts of Scrum and Kanban you keep, and write it down."
+    link: "https://www.gov.uk/service-manual/agile-delivery/agile-methodologies"
+    linktext: "Agile methods: an introduction, in the GOV.UK Service Manual"
+  - key: leanux
+    main: true
+    name: "Lean UX (build, measure, learn)"
+    summary: "Short cycles of stating assumptions, testing them with users and learning. The output is evidence, not finished features."
+    good: "Discovery and alpha, where the main risk is building the wrong thing."
+    watch: "Set a clear question for each cycle, and decide early what evidence will let you move on."
+    link: "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works"
+    linktext: "How the discovery phase works, in the GOV.UK Service Manual"
+  - key: less
+    main: true
+    name: "LeSS (Large-Scale Scrum)"
+    summary: "Several Scrum teams share one product owner and one backlog, and plan and review together."
+    good: "2 to 8 teams on one product, who want as little extra process as possible."
+    watch: "LeSS changes how teams are organised. You need support from senior leaders."
+    link: "https://less.works/"
+    linktext: "LeSS website"
+  - key: safe
+    main: true
+    name: "SAFe (Scaled Agile Framework)"
+    summary: "Teams are grouped into 'agile release trains' that plan together every 8 to 12 weeks. It adds roles and events for portfolio and programme levels."
+    good: "Large programmes with many teams and many dependencies."
+    watch: "SAFe is heavy. Start with the smallest part that solves your problem, and check that it does not slow teams down."
+    link: "https://framework.scaledagile.com/"
+    linktext: "SAFe website"
+  - key: xp
+    name: "Extreme Programming (XP) practices"
+    summary: "Engineering practices such as pairing, test-driven development, continuous integration and small releases."
+    good: "Any team that writes a lot of code. Use them alongside your main approach."
+    watch: "Bring them in one at a time, and give people time to learn."
+    link: "https://www.gov.uk/service-manual/technology/deploying-software-regularly"
+    linktext: "Deploying software regularly, in the GOV.UK Service Manual"
+  - key: governance
+    name: "PRINCE2 Agile or AgilePM"
+    summary: "Ways to run agile delivery inside stage gates and business cases. The team delivers in an agile way; the project reports in stages."
+    good: "Work that must report to a programme board or major projects process."
+    watch: "Agree what the board needs to see. Report outcomes and evidence, not just plans and dates."
+    link: "https://www.gov.uk/service-manual/agile-delivery/governance-principles-for-agile-service-delivery"
+    linktext: "Governance principles for agile service delivery, in the GOV.UK Service Manual"

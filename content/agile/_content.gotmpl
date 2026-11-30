@@ -1,0 +1,8 @@
+{{- /* Makes one page per question, /agile/<key>/, from data/agile.yaml. */}}
+{{- $qs := hugo.Data.agile.questions }}
+{{- range $i, $q := $qs }}
+  {{- $prev := cond (eq $i 0) "/agile/" (printf "/agile/%s/" (index $qs (sub $i 1)).key) }}
+  {{- $next := cond (eq (add $i 1) (len $qs)) "/agile/result/" (printf "/agile/%s/" (index $qs (add $i 1)).key) }}
+  {{- $params := dict "question" $q "number" (add $i 1) "total" (len $qs) "prev" $prev "next" $next "noshare" true "noindex" true }}
+  {{- $.AddPage (dict "path" $q.key "title" $q.title "kind" "page" "params" $params "content" (dict "mediaType" "text/markdown" "value" "")) }}
+{{- end }}
