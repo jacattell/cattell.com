@@ -244,6 +244,36 @@ textarea { resize: vertical; }
 .trap { position: absolute; left: -9999em; }
 .human-check { margin: 0 0 2rem; }
 
+/* ---------- choose an agile approach (/agile/) ---------- */
+.button-start { font-size: 1.25rem; padding: 0.6rem 1.5rem; margin-top: 0.5rem; }
+.button-start::after { content: " \2192"; }
+a.button, a.button:visited, a.button:hover { color: #fff; }
+a.button:focus-visible { color: var(--focus-text); background: var(--focus); box-shadow: 0 2px 0 var(--focus-text); }
+.agile-form legend { margin-bottom: 1rem; }
+.agile-progress { display: block; color: var(--muted); font-size: 1.1875rem; margin-top: 1.5rem; }
+.agile-question { margin: 0.25rem 0 0; }
+.agile-option { margin-bottom: 0.6rem; }
+.agile-option .choice { margin-bottom: 0; }
+.agile-option-hint { margin: 0 0 0 2.5rem; }
+.agile-error-summary { border: 0.3rem solid var(--error); padding: 1rem 1.25rem; margin: 1.5rem 0 0; }
+.agile-error-summary:focus { outline: 3px solid var(--focus); outline-offset: 0; }
+.agile-error-title { margin: 0 0 0.75rem; font-size: 1.4rem; }
+.agile-error-summary p { margin: 0; }
+.agile-error-summary a { color: var(--error); font-weight: 700; }
+.agile-field-error { border-left: 0.3rem solid var(--error); padding-left: 1rem; }
+.agile-error-message { color: var(--error); font-weight: 700; margin-bottom: 0.75rem; }
+.agile-panel { background: #00703c; color: #fff; padding: 1.25rem 1.5rem; margin: 0 0 1.5rem; }
+.agile-panel p { margin: 0; }
+.agile-panel-label { font-size: 1.25rem; }
+.agile-panel-name { font-size: 2rem; font-weight: 700; line-height: 1.2; }
+.agile-answers { margin: 0 0 2rem; }
+.agile-answer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 40rem) { .agile-answer { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; } }
+.agile-answer dt { font-weight: 700; }
+.agile-answer dd { margin: 0; }
+.agile-approach { border-top: 1px solid var(--line); }
+.agile-approach h3 { margin-top: 1.25rem; }
+
 /* ---------- social media archive ---------- */
 .post { max-width: var(--measure); padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
 .post > :last-child { margin-bottom: 0; }
@@ -260,6 +290,7 @@ textarea { resize: vertical; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
 @media (forced-colors: active) {
   .button, .button-secondary, .theme-toggle { border-color: ButtonText; }
+  .agile-panel { border: 2px solid CanvasText; }
   .site-header { border-bottom-color: CanvasText; }
 }
 @media print {

@@ -1,0 +1,11 @@
+{{ define "main" }}
+<article class="prose">
+  <h1>{{ .Title }}</h1>
+  {{- with .Params.lede }}<p class="lede">{{ . }}</p>{{ end }}
+  {{- with index hugo.Data.agile.questions 0 }}
+  <p><a class="button button-start" href="/agile/{{ .key }}/">Start now</a></p>
+  {{- end }}
+  {{ .Content }}
+</article>
+{{ partial "share.html" . }}
+{{ end }}

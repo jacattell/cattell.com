@@ -13,7 +13,7 @@ const headers = read(path.join(OUT, "_headers"));
 const csp = /Content-Security-Policy: (.+)/.exec(headers)[1];
 
 test("the site has its main pages", () => {
-  for (const url of ["/", "/delivery/", "/week-notes/", "/week-notes/2026/46/", "/week-notes/2026/", "/unconference/", "/unconference/basics/", "/archive/", "/archive/2012/page-2/", "/contact/", "/contact/thanks/", "/feedback/", "/feedback/thanks/", "/accessibility/", "/privacy/", "/hidden/bitwarden-desktop-upgrade/", "/404.html"]) {
+  for (const url of ["/", "/delivery/", "/week-notes/", "/week-notes/2026/46/", "/week-notes/2026/", "/unconference/", "/unconference/basics/", "/agile/", "/agile/phase/", "/agile/result/", "/archive/", "/archive/2012/page-2/", "/contact/", "/contact/thanks/", "/feedback/", "/feedback/thanks/", "/accessibility/", "/privacy/", "/hidden/bitwarden-desktop-upgrade/", "/404.html"]) {
     assert.ok(fs.existsSync(path.join(OUT, url, url.endsWith(".html") ? "" : "index.html")), url);
   }
   assert.ok(pages.length > 250, `${pages.length} pages`);
