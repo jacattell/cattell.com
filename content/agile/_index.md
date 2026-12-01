@@ -15,3 +15,7 @@ The result is a starting point, not a rule. Team experience, team preference and
 Your answers stay in your browser. They are not sent to me or stored on this website. They appear in the page address, so you can bookmark or share your result.
 
 This tool needs JavaScript to remember your answers between questions. Without it, you can still [read about all the approaches](/agile/result/).
+
+## Thank you
+
+Thank you to everyone who gave feedback and helped improve this service.
