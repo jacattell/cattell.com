@@ -1,0 +1,45 @@
+{{- /* The flow chart on /agile/about/. Built from data/agile.yaml, so the questions and answers stay up to date. */}}
+{{- $data := hugo.Data.agile }}
+{{- $name := dict }}
+{{- range $data.approaches }}{{ $name = merge $name (dict .key .name) }}{{ end }}
+<ol class="agile-flow">
+  <li class="agile-flow-end"><p class="agile-flow-title">Start</p></li>
+  {{- range $i, $q := $data.questions }}
+  <li>
+    <p class="agile-flow-title">Question {{ add $i 1 }}: {{ $q.title }}</p>
+    {{- if $q.multiple }}<p class="agile-flow-note">Select all that apply.</p>{{ end }}
+    <ul>
+      {{- range $q.options }}
+      <li>{{ .text }}</li>
+      {{- end }}
+    </ul>
+  </li>
+  {{- end }}
+  <li class="agile-flow-end"><p class="agile-flow-title">Add up the points for each approach</p></li>
+  <li class="agile-flow-end">
+    <p class="agile-flow-title">How many teams work on the same product or service?</p>
+    <div class="agile-flow-branches">
+      <div class="agile-flow-branch">
+        <p class="agile-flow-title">1 team</p>
+        <p>The approach with the most points:</p>
+        <ul>
+          <li>{{ index $name "scrumkanban" }}</li>
+          <li>{{ index $name "kanban" }}</li>
+          <li>{{ index $name "leanux" }}</li>
+          <li>{{ index $name "waterfall" }}</li>
+        </ul>
+      </div>
+      <div class="agile-flow-branch">
+        <p class="agile-flow-title">2 or more teams</p>
+        <ul>
+          <li>{{ index $name "descale" }}, almost always</li>
+          <li>{{ index $name "waterfall" }}, but only with 2 or 3 teams and work you know exactly</li>
+        </ul>
+      </div>
+    </div>
+  </li>
+  <li class="agile-flow-end">
+    <p class="agile-flow-title">Your suggested approach</p>
+    <p>Extras can appear with any result: {{ index $name "xp" }}, {{ index $name "agilepm" }}, {{ index $name "keep" }}, {{ index $name "mixed" }}, and {{ index $name "programme" }}.</p>
+  </li>
+</ol>

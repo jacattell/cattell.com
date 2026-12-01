@@ -10,6 +10,8 @@ Agile is not always the answer. If the work is well understood and unlikely to c
 
 The result is a starting point, not a rule. Team experience, team preference and what your organisation requires all matter. Talk about it with your team, try it, and change it based on what you learn in retrospectives.
 
+Find out [how the tool works](/agile/about/), with a flow chart of every question and answer.
+
 ## Your answers
 
 Your answers stay in your browser. They are not sent to me or stored on this website. They appear in the page address, so you can bookmark or share your result.

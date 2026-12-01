@@ -150,3 +150,11 @@ test("agile: with no answers, or made-up answers, the result page shows only the
     assert.equal(r.noAnswersHidden, false, url);
   }
 });
+
+test("agile: the about page has a flow chart with every question, and the start page links to it", () => {
+  const html = page("/agile/about/");
+  assert.match(html, /<h1>How the agile tool works<\/h1>/);
+  assert.equal((html.match(/<p class="agile-flow-title">Question \d+: /g) || []).length, QUESTIONS.length);
+  assert.match(html, /Nexus or LeSS \(light scaling\)/);
+  assert.match(page("/agile/"), /href="\/agile\/about\/"/);
+});
