@@ -6,7 +6,7 @@
 <form class="site-form agile-form" method="get" action="{{ $.Params.next }}" data-agile-question="{{ $q.key }}" novalidate>
   <div class="agile-error-summary" role="alert" tabindex="-1" hidden>
     <h2 class="agile-error-title">There is a problem</h2>
-    <p><a href="#{{ $q.key }}-1">Select an answer</a></p>
+    <p><a href="#{{ $q.key }}-1">{{ cond (eq $q.multiple true) "Select at least one answer" "Select an answer" }}</a></p>
   </div>
   <fieldset class="field" aria-describedby="{{ $q.key }}-progress{{ with $q.hint }} {{ $q.key }}-hint{{ end }}">
     <legend>
@@ -14,11 +14,12 @@
       <h1 class="agile-question">{{ $q.title }}</h1>
     </legend>
     {{- with $q.hint }}<p class="hint" id="{{ $q.key }}-hint">{{ . }}</p>{{ end }}
-    <p class="agile-error-message" id="{{ $q.key }}-error" hidden><span class="visually-hidden">Error:</span> Select an answer</p>
+    <p class="agile-error-message" id="{{ $q.key }}-error" hidden><span class="visually-hidden">Error:</span> {{ cond (eq $q.multiple true) "Select at least one answer" "Select an answer" }}</p>
     {{- range $i, $o := $q.options }}
     {{- $id := printf "%s-%d" $q.key (add $i 1) }}
+    {{- if and $q.multiple $o.exclusive }}<p class="agile-or">or</p>{{ end }}
     <div class="agile-option">
-      <label class="choice" for="{{ $id }}"><input type="radio" id="{{ $id }}" name="{{ $q.key }}" value="{{ $o.value }}"{{ with $o.hint }} aria-describedby="{{ $id }}-hint"{{ end }} required> {{ $o.text }}</label>
+      <label class="choice" for="{{ $id }}"><input type="{{ cond (eq $q.multiple true) "checkbox" "radio" }}" id="{{ $id }}" name="{{ $q.key }}" value="{{ $o.value }}"{{ with $o.hint }} aria-describedby="{{ $id }}-hint"{{ end }}{{ if and $q.multiple $o.exclusive }} data-exclusive{{ end }}{{ if not $q.multiple }} required{{ end }}> {{ $o.text }}</label>
       {{- with $o.hint }}<p class="hint agile-option-hint" id="{{ $id }}-hint">{{ . }}</p>{{ end }}
     </div>
     {{- end }}

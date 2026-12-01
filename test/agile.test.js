@@ -21,7 +21,7 @@ test("agile: a start page, one page per question, in order, and a result page", 
     assert.match(html, new RegExp(`href="${back}" data-agile-back>Back</a>`), key);
     assert.match(html, new RegExp(`Question ${i + 1} of ${QUESTIONS.length}</span><h1 class="agile-question">`), key);
     assert.equal((html.match(/<fieldset/g) || []).length, 1, `${key}: one question per page`);
-    assert.ok((html.match(/type="radio"/g) || []).length >= 3, key);
+    assert.ok((html.match(/type="(radio|checkbox)"/g) || []).length >= 3, key);
   });
   assert.match(page("/agile/result/"), /<h2 id="all-approaches">All the approaches<\/h2>/);
 });
@@ -56,8 +56,10 @@ function run(url) {
   const name = find(box, "agile-panel-name");
   return { shown: !box.hidden, text: text(box), name: name && name.textContent, noAnswersHidden: noAnswers.hidden };
 }
+// Answers as an object; a list means several answers to one question.
+const qs = (answers) => new URLSearchParams(Object.entries(answers).flatMap(([k, v]) => [v].flat().map((x) => [k, x])));
 const suggestion = (answers) => {
-  const r = run(`/agile/result/?${new URLSearchParams(answers)}`);
+  const r = run(`/agile/result/?${qs(answers)}`);
   assert.ok(r.shown && r.noAnswersHidden);
   return r.name;
 };
@@ -67,7 +69,7 @@ const BASE = { phase: "beta", work: "planned", certainty: "some", teams: "1", pr
 test("agile: the result page suggests a sensible approach", () => {
   assert.equal(suggestion(BASE), "Scrum with Kanban practices");
   assert.equal(suggestion({ ...BASE, phase: "live", work: "reactive", priorities: "weekly", people: "shared" }), "Kanban");
-  assert.equal(suggestion({ ...BASE, phase: "live", work: "mix", people: "mostly" }), "Scrum with Kanban practices");
+  assert.equal(suggestion({ ...BASE, phase: "live", work: ["planned", "reactive"], people: "mostly" }), "Scrum with Kanban practices");
   assert.equal(suggestion({ ...BASE, phase: "discovery", work: "learning", certainty: "little" }), "Lean UX (build, measure, learn)");
   assert.equal(suggestion({ ...BASE, phase: "none", certainty: "known", priorities: "rarely", organisation: "gates" }), "A plan-driven (waterfall) approach");
   for (const teams of ["2-3", "4-8", "9+"]) assert.equal(suggestion({ ...BASE, teams }), "Reduce the links between teams (descaling)", teams);
@@ -77,14 +79,14 @@ test("agile: waterfall only when the work is known; SAFe and PRINCE2 Agile are n
   for (const certainty of ["some", "little"]) {
     for (const priorities of ["rarely", "weeks", "weekly"]) {
       for (const organisation of ["nothing", "gates", "programme"]) {
-        const r = run(`/agile/result/?${new URLSearchParams({ ...BASE, phase: "none", certainty, priorities, organisation })}`);
+        const r = run(`/agile/result/?${qs({ ...BASE, phase: "none", certainty, priorities, organisation })}`);
         assert.notEqual(r.name, "A plan-driven (waterfall) approach");
       }
     }
   }
   for (const teams of ["1", "2-3", "4-8", "9+"]) {
     for (const organisation of ["nothing", "gates", "programme"]) {
-      const r = run(`/agile/result/?${new URLSearchParams({ ...BASE, teams, organisation })}`);
+      const r = run(`/agile/result/?${qs({ ...BASE, teams, organisation })}`);
       assert.doesNotMatch(r.name, /SAFe/);
       assert.doesNotMatch(r.text, /PRINCE2/);
     }
@@ -94,14 +96,14 @@ test("agile: waterfall only when the work is known; SAFe and PRINCE2 Agile are n
 });
 
 test("agile: the result adds notes for code, stage gates, programme frameworks and approaches that already work", () => {
-  const r = run(`/agile/result/?${new URLSearchParams({ ...BASE, organisation: "gates", current: "works", code: "lots" })}`);
+  const r = run(`/agile/result/?${qs({ ...BASE, organisation: "gates", current: "works", code: "lots" })}`);
   assert.match(r.text, /Extreme Programming \(XP\) practices: /);
   assert.match(r.text, /AgilePM: /);
   assert.match(r.text, /Keep what works: /);
   assert.match(r.text, /Why this fits/);
   assert.match(r.text, /Your answers/);
-  assert.match(run(`/agile/result/?${new URLSearchParams({ ...BASE, organisation: "programme" })}`).text, /Working inside a programme framework: /);
-  const none = run(`/agile/result/?${new URLSearchParams({ ...BASE, code: "little" })}`);
+  assert.match(run(`/agile/result/?${qs({ ...BASE, organisation: "programme" })}`).text, /Working inside a programme framework: /);
+  const none = run(`/agile/result/?${qs({ ...BASE, code: "little" })}`);
   assert.doesNotMatch(none.text, /Extreme Programming|AgilePM|Keep what works|programme framework/);
   assert.doesNotMatch(page("/agile/result/"), /approach-keep|approach-programme/, "notes are not in the list of approaches");
 });
@@ -114,7 +116,31 @@ test("agile: question 1 works without knowing the GOV.UK phases", () => {
   const answers = { ...BASE, work: "reactive", priorities: "weekly", people: "shared" };
   assert.equal(suggestion({ ...answers, phase: "unsure" }), "Kanban");
   assert.equal(suggestion({ ...answers, phase: "unsure" }), suggestion({ ...answers, phase: "none" }), "'I do not know' counts the same as 'Something else'");
-  assert.match(run(`/agile/result/?${new URLSearchParams({ ...answers, phase: "unsure" })}`).text, /What stage is the work at\?I do not know/);
+  assert.match(run(`/agile/result/?${qs({ ...answers, phase: "unsure" })}`).text, /What stage is the work at\?I do not know/);
+});
+
+test("agile: questions 1 and 2 take several answers, and the others take one", () => {
+  for (const key of ["phase", "work"]) {
+    const html = page(`/agile/${key}/`);
+    assert.match(html, /Select all that apply\./, key);
+    assert.doesNotMatch(html, /type="radio"/, key);
+    assert.match(html, /type="checkbox"/, key);
+  }
+  assert.match(page("/agile/phase/"), /<p class="agile-or">or<\/p>[\s\S]*value="unsure" data-exclusive/);
+  for (const key of ["certainty", "teams", "code"]) assert.doesNotMatch(page(`/agile/${key}/`), /type="checkbox"/, key);
+});
+
+test("agile: several answers are averaged, add a note about mixed work, and are all listed", () => {
+  const mixed = { ...BASE, phase: ["discovery", "alpha"], work: ["planned", "reactive", "learning"], certainty: "little" };
+  const r = run(`/agile/result/?${qs(mixed)}`);
+  assert.match(r.text, /Mixed work: Your work is a mix\./);
+  assert.match(r.text, /What stage is the work at\?Finding out what the problem is and who has it \(discovery\)Testing ideas with prototypes \(alpha\)/);
+  assert.doesNotMatch(run(`/agile/result/?${qs(BASE)}`).text, /Mixed work/);
+  // Ticking every phase counts the same as one question, not four.
+  assert.equal(suggestion({ ...BASE, phase: ["discovery", "alpha", "beta", "live"] }), "Scrum with Kanban practices");
+  // Only the first answer counts on a single-answer question; "I do not know" stands alone.
+  assert.match(run(`/agile/result/?${qs({ ...BASE, teams: ["1", "9+"] })}`).name, /Scrum with Kanban/);
+  assert.doesNotMatch(run(`/agile/result/?${qs({ ...BASE, phase: ["beta", "unsure"] })}`).text, /Mixed work|Building the real service/);
 });
 
 test("agile: with no answers, or made-up answers, the result page shows only the list of approaches", () => {
