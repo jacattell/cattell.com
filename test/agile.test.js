@@ -82,6 +82,17 @@ test("agile: the result adds XP for code-heavy teams and governance help for sta
   assert.doesNotMatch(none.text, /Extreme Programming|PRINCE2/);
 });
 
+test("agile: question 1 works without knowing the GOV.UK phases", () => {
+  const html = page("/agile/phase/");
+  assert.match(html, /<h1 class="agile-question">What stage is the work at\?<\/h1>/);
+  assert.match(html, /value="unsure"[^>]*> I do not know</);
+  assert.match(html, /value="none"[^>]*> Something else</);
+  const answers = { work: "reactive", teams: "1", priorities: "weekly", governance: "unsure", experience: "some", people: "shared", code: "some" };
+  assert.equal(suggestion({ phase: "unsure", ...answers }), "Kanban");
+  assert.equal(suggestion({ phase: "unsure", ...answers }), suggestion({ phase: "none", ...answers }), "'I do not know' counts the same as 'Something else'");
+  assert.match(run(`/agile/result/?${new URLSearchParams({ phase: "unsure", ...answers })}`).text, /What stage is the work at\?I do not know/);
+});
+
 test("agile: with no answers, or made-up answers, the result page shows only the list of approaches", () => {
   for (const url of ["/agile/result/", "/agile/result/?phase=nonsense&teams=%3Cscript%3E"]) {
     const r = run(url);
