@@ -6,28 +6,31 @@
 
 questions:
   - key: phase
-    title: "Which phase is your service in?"
-    hint: "These are the phases in the GOV.UK Service Manual."
+    title: "What stage is the work at?"
+    hint: "If you use the phases in the GOV.UK Service Manual, they are in brackets."
     options:
       - value: discovery
-        text: "Discovery"
+        text: "Finding out what the problem is and who has it (discovery)"
         points: { leanux: 3, kanban: 1 }
-        why: "In discovery you are learning about a problem, not building a service yet."
+        why: "You are learning about a problem, not building a service yet."
       - value: alpha
-        text: "Alpha"
+        text: "Testing ideas with prototypes (alpha)"
         points: { leanux: 2, scrum: 1, kanban: 1 }
-        why: "In alpha you are testing ideas with prototypes."
+        why: "You are testing ideas with prototypes."
       - value: beta
-        text: "Beta"
+        text: "Building the real service (beta)"
         points: { scrum: 3, scrumban: 1 }
-        why: "In beta you are building a real service towards clear goals."
+        why: "You are building a real service towards clear goals."
       - value: live
-        text: "Live"
+        text: "Running and improving a service that people already use (live)"
         points: { kanban: 2, scrumban: 2, scrum: 1 }
-        why: "A live service mixes improvements with support and fixes."
+        why: "Running a service that people use mixes improvements with support and fixes."
       - value: none
-        text: "It does not follow these phases"
+        text: "Something else"
         hint: "For example, an internal tool or a platform."
+        points: {}
+      - value: unsure
+        text: "I do not know"
         points: {}
 
   - key: work
