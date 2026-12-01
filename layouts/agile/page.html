@@ -26,6 +26,14 @@
   </fieldset>
   <button type="submit" class="button">Continue</button>
 </form>
+{{- else }}{{ if .Params.lede }}
+{{- /* An ordinary page, such as /agile/about/. */}}
+<article class="prose">
+  <p class="crumb"><a href="/agile/">Choose an agile approach</a></p>
+  <h1>{{ .Title }}</h1>
+  <p class="lede">{{ .Params.lede }}</p>
+  {{ .Content }}
+</article>
 {{- else }}
 {{- /* The result page. agile.js fills in the suggestion from the answers in the address. */}}
 <article class="prose agile-result">
@@ -45,7 +53,7 @@
   {{- end }}
   <p><a href="/agile/">Start again</a></p>
 </article>
-{{- end }}
+{{- end }}{{ end }}
 {{ end }}
 {{ define "scripts" }}
 {{- $js := resources.Get "js/agile.js" | resources.ExecuteAsTemplate "js/agile.js" hugo.Data.agile | minify | fingerprint }}
