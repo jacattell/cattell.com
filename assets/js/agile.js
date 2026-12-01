@@ -79,9 +79,8 @@
   const ranked = DATA.approaches.filter((a) => a.main).sort((a, b) => scores[b.key] - scores[a.key]);
   const [top, next] = ranked;
   const reasons = chosen.filter(({ o }) => o.why && (o.points || {})[top.key] > 0).map(({ o }) => o.why);
-  const extras = [];
-  if (scores.xp >= 3) extras.push(approaches.xp);
-  if (scores.governance >= 2) extras.push(approaches.governance);
+  const extras = DATA.approaches.filter((a) => a.addon !== undefined && scores[a.key] >= a.addon);
+  const more = (a) => (a.list === false ? [] : [" ", el("a", { href: `#approach-${a.key}`, textContent: `More about ${a.name}` })]);
 
   box.append(
     el("div", { className: "agile-panel" }, el("p", { className: "agile-panel-label", textContent: "Try" }), el("p", { className: "agile-panel-name", textContent: top.name })),
@@ -91,11 +90,11 @@
   box.append(el("p", {}, el("strong", { textContent: "Watch out: " }), top.watch));
   box.append(el("p", {}, el("a", { href: `#approach-${top.key}`, textContent: `More about ${top.name}` })));
   if (extras.length) {
-    box.append(el("h2", { textContent: "Add to it" }));
-    for (const x of extras) box.append(el("p", {}, el("strong", { textContent: `${x.name}: ` }), x.summary, " ", el("a", { href: `#approach-${x.key}`, textContent: `More about ${x.name}` })));
+    box.append(el("h2", { textContent: "Also think about" }));
+    for (const x of extras) box.append(el("p", {}, el("strong", { textContent: `${x.name}: ` }), x.summary, ...more(x)));
   }
   if (next && scores[next.key] > 0) {
-    box.append(el("h2", { textContent: "Also consider" }), el("p", {}, el("strong", { textContent: `${next.name}: ` }), `good for ${next.good.charAt(0).toLowerCase()}${next.good.slice(1)} `, el("a", { href: `#approach-${next.key}`, textContent: `More about ${next.name}` })));
+    box.append(el("h2", { textContent: "Also consider" }), el("p", {}, el("strong", { textContent: `${next.name}: ` }), `good for ${next.good.charAt(0).toLowerCase()}${next.good.slice(1)}`, ...more(next)));
   }
 
   box.append(el("h2", { textContent: "Your answers" }));

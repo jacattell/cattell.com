@@ -9,7 +9,7 @@ import vm from "node:vm";
 
 const OUT = "public";
 const page = (url) => fs.readFileSync(path.join(OUT, url, "index.html"), "utf8");
-const QUESTIONS = ["phase", "work", "teams", "priorities", "governance", "experience", "people", "code"];
+const QUESTIONS = ["phase", "work", "certainty", "teams", "priorities", "organisation", "experience", "current", "people", "code"];
 
 test("agile: a start page, one page per question, in order, and a result page", () => {
   assert.match(page("/agile/"), /<a class="button button-start" href="\/agile\/phase\/">Start now<\/a>/);
@@ -47,7 +47,7 @@ function run(url) {
   box.hidden = true;
   const noAnswers = make("p");
   const document = {
-    title: "Your suggested agile approach",
+    title: "Your suggested approach",
     createElement: make,
     querySelector: (s) => ({ ".agile-suggestion": box, ".agile-no-answers": noAnswers })[s] || null,
   };
@@ -62,24 +62,48 @@ const suggestion = (answers) => {
   return r.name;
 };
 
+const BASE = { phase: "beta", work: "planned", certainty: "some", teams: "1", priorities: "weeks", organisation: "nothing", experience: "some", current: "partly", people: "dedicated", code: "some" };
+
 test("agile: the result page suggests a sensible approach", () => {
-  const base = { governance: "standard", experience: "some", code: "some" };
-  assert.equal(suggestion({ ...base, phase: "beta", work: "planned", teams: "1", priorities: "weeks", people: "dedicated" }), "Scrum");
-  assert.equal(suggestion({ ...base, phase: "live", work: "reactive", teams: "1", priorities: "weekly", people: "shared" }), "Kanban");
-  assert.equal(suggestion({ ...base, phase: "live", work: "mix", teams: "1", priorities: "weeks", people: "mostly" }), "Scrumban");
-  assert.equal(suggestion({ ...base, phase: "discovery", work: "learning", teams: "1", priorities: "weeks", people: "dedicated" }), "Lean UX (build, measure, learn)");
-  assert.equal(suggestion({ ...base, phase: "beta", work: "planned", teams: "4-8", priorities: "weeks", people: "dedicated" }), "LeSS (Large-Scale Scrum)");
-  assert.equal(suggestion({ ...base, phase: "beta", work: "planned", teams: "9+", priorities: "weeks", people: "dedicated" }), "SAFe (Scaled Agile Framework)");
+  assert.equal(suggestion(BASE), "Scrum with Kanban practices");
+  assert.equal(suggestion({ ...BASE, phase: "live", work: "reactive", priorities: "weekly", people: "shared" }), "Kanban");
+  assert.equal(suggestion({ ...BASE, phase: "live", work: "mix", people: "mostly" }), "Scrum with Kanban practices");
+  assert.equal(suggestion({ ...BASE, phase: "discovery", work: "learning", certainty: "little" }), "Lean UX (build, measure, learn)");
+  assert.equal(suggestion({ ...BASE, phase: "none", certainty: "known", priorities: "rarely", organisation: "gates" }), "A plan-driven (waterfall) approach");
+  for (const teams of ["2-3", "4-8", "9+"]) assert.equal(suggestion({ ...BASE, teams }), "Reduce the links between teams (descaling)", teams);
 });
 
-test("agile: the result adds XP for code-heavy teams and governance help for stage gates, and lists answers to change", () => {
-  const r = run("/agile/result/?phase=beta&work=planned&teams=1&priorities=weeks&governance=gates&experience=new&people=dedicated&code=lots");
+test("agile: waterfall only when the work is known; SAFe and PRINCE2 Agile are never suggested", () => {
+  for (const certainty of ["some", "little"]) {
+    for (const priorities of ["rarely", "weeks", "weekly"]) {
+      for (const organisation of ["nothing", "gates", "programme"]) {
+        const r = run(`/agile/result/?${new URLSearchParams({ ...BASE, phase: "none", certainty, priorities, organisation })}`);
+        assert.notEqual(r.name, "A plan-driven (waterfall) approach");
+      }
+    }
+  }
+  for (const teams of ["1", "2-3", "4-8", "9+"]) {
+    for (const organisation of ["nothing", "gates", "programme"]) {
+      const r = run(`/agile/result/?${new URLSearchParams({ ...BASE, teams, organisation })}`);
+      assert.doesNotMatch(r.name, /SAFe/);
+      assert.doesNotMatch(r.text, /PRINCE2/);
+    }
+  }
+  assert.doesNotMatch(page("/agile/result/"), /PRINCE2/);
+  assert.match(page("/agile/result/"), /<h3 id="approach-safe-name">SAFe/, "SAFe is still described");
+});
+
+test("agile: the result adds notes for code, stage gates, programme frameworks and approaches that already work", () => {
+  const r = run(`/agile/result/?${new URLSearchParams({ ...BASE, organisation: "gates", current: "works", code: "lots" })}`);
   assert.match(r.text, /Extreme Programming \(XP\) practices: /);
-  assert.match(r.text, /PRINCE2 Agile or AgilePM: /);
+  assert.match(r.text, /AgilePM: /);
+  assert.match(r.text, /Keep what works: /);
   assert.match(r.text, /Why this fits/);
   assert.match(r.text, /Your answers/);
-  const none = run("/agile/result/?phase=discovery&work=learning&teams=1&priorities=weeks&governance=standard&experience=some&people=dedicated&code=little");
-  assert.doesNotMatch(none.text, /Extreme Programming|PRINCE2/);
+  assert.match(run(`/agile/result/?${new URLSearchParams({ ...BASE, organisation: "programme" })}`).text, /Working inside a programme framework: /);
+  const none = run(`/agile/result/?${new URLSearchParams({ ...BASE, code: "little" })}`);
+  assert.doesNotMatch(none.text, /Extreme Programming|AgilePM|Keep what works|programme framework/);
+  assert.doesNotMatch(page("/agile/result/"), /approach-keep|approach-programme/, "notes are not in the list of approaches");
 });
 
 test("agile: question 1 works without knowing the GOV.UK phases", () => {
@@ -87,10 +111,10 @@ test("agile: question 1 works without knowing the GOV.UK phases", () => {
   assert.match(html, /<h1 class="agile-question">What stage is the work at\?<\/h1>/);
   assert.match(html, /value="unsure"[^>]*> I do not know</);
   assert.match(html, /value="none"[^>]*> Something else</);
-  const answers = { work: "reactive", teams: "1", priorities: "weekly", governance: "unsure", experience: "some", people: "shared", code: "some" };
-  assert.equal(suggestion({ phase: "unsure", ...answers }), "Kanban");
-  assert.equal(suggestion({ phase: "unsure", ...answers }), suggestion({ phase: "none", ...answers }), "'I do not know' counts the same as 'Something else'");
-  assert.match(run(`/agile/result/?${new URLSearchParams({ phase: "unsure", ...answers })}`).text, /What stage is the work at\?I do not know/);
+  const answers = { ...BASE, work: "reactive", priorities: "weekly", people: "shared" };
+  assert.equal(suggestion({ ...answers, phase: "unsure" }), "Kanban");
+  assert.equal(suggestion({ ...answers, phase: "unsure" }), suggestion({ ...answers, phase: "none" }), "'I do not know' counts the same as 'Something else'");
+  assert.match(run(`/agile/result/?${new URLSearchParams({ ...answers, phase: "unsure" })}`).text, /What stage is the work at\?I do not know/);
 });
 
 test("agile: with no answers, or made-up answers, the result page shows only the list of approaches", () => {
