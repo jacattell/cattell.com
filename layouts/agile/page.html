@@ -33,7 +33,7 @@
   <div class="agile-suggestion" hidden></div>
   <p class="agile-no-answers">You haven't answered the questions, so there is no suggestion yet. <a href="/agile/{{ (index $data.questions 0).key }}/">Answer the questions</a> (this needs JavaScript), or read about all the approaches below.</p>
   <h2 id="all-approaches">All the approaches</h2>
-  {{- range $data.approaches }}
+  {{- range where $data.approaches "list" "!=" false }}
   <section class="agile-approach" id="approach-{{ .key }}" aria-labelledby="approach-{{ .key }}-name">
     <h3 id="approach-{{ .key }}-name">{{ .name }}</h3>
     <p>{{ .summary }}</p>
