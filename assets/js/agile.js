@@ -6,17 +6,21 @@
 (() => {
   const DATA = {{ . | jsonify }};
   const questions = DATA.questions;
-  const approaches = Object.fromEntries(DATA.approaches.map((a) => [a.key, a]));
-  const params = new URLSearchParams(location.search);
+    const params = new URLSearchParams(location.search);
 
+  // answers[key] is a list of chosen values. Most questions allow one answer;
+  // questions marked "multiple" allow several. "exclusive" answers stand alone.
   const answers = {};
   for (const q of questions) {
-    const v = params.get(q.key);
-    if (v !== null && q.options.some((o) => o.value === v)) answers[q.key] = v;
+    let values = [...new Set(params.getAll(q.key))].filter((v) => q.options.some((o) => o.value === v));
+    if (!q.multiple) values = values.slice(0, 1);
+    const alone = values.find((v) => q.options.find((o) => o.value === v).exclusive);
+    if (alone) values = [alone];
+    if (values.length) answers[q.key] = values;
   }
   const query = (extra = {}) => {
     const p = new URLSearchParams();
-    for (const q of questions) if (answers[q.key] !== undefined) p.set(q.key, answers[q.key]);
+    for (const q of questions) for (const v of answers[q.key] || []) p.append(q.key, v);
     for (const [k, v] of Object.entries(extra)) p.set(k, v);
     const s = p.toString();
     return s ? `?${s}` : "";
@@ -33,11 +37,18 @@
   if (form) {
     const key = form.dataset.agileQuestion;
     for (const q of questions) {
-      if (q.key !== key && answers[q.key] !== undefined) form.prepend(el("input", { type: "hidden", name: q.key, value: answers[q.key] }));
+      if (q.key !== key) for (const v of answers[q.key] || []) form.prepend(el("input", { type: "hidden", name: q.key, value: v }));
     }
-    if (answers[key] !== undefined) {
-      const chosen = [...form.elements[key]].find((r) => r.value === answers[key]);
-      if (chosen) chosen.checked = true;
+    const inputs = [...form.querySelectorAll(`input[name="${key}"]`)];
+    for (const input of inputs) input.checked = (answers[key] || []).includes(input.value);
+    // Ticking an "exclusive" box (such as "I do not know") clears the others, and the other way round.
+    for (const input of inputs) {
+      if (input.type !== "checkbox") continue;
+      input.addEventListener("change", () => {
+        if (!input.checked) return;
+        const alone = input.hasAttribute("data-exclusive");
+        for (const other of inputs) if (other !== input && (alone || other.hasAttribute("data-exclusive"))) other.checked = false;
+      });
     }
     // Coming from "Change" on the result page: go straight back there.
     if (params.get("from") === "result") form.action = "/agile/result/";
@@ -48,7 +59,7 @@
     const message = form.querySelector(".agile-error-message");
     const fieldset = form.querySelector("fieldset");
     form.addEventListener("submit", (event) => {
-      if ([...form.elements[key]].some((r) => r.checked)) return;
+      if (inputs.some((r) => r.checked)) return;
       event.preventDefault();
       summary.hidden = false;
       message.hidden = false;
@@ -73,8 +84,10 @@
   if (!box || Object.keys(answers).length === 0) return;
 
   const scores = Object.fromEntries(DATA.approaches.map((a) => [a.key, 0]));
-  const chosen = questions.filter((q) => answers[q.key] !== undefined).map((q) => ({ q, o: q.options.find((o) => o.value === answers[q.key]) }));
-  for (const { o } of chosen) for (const [k, n] of Object.entries(o.points || {})) if (k in scores) scores[k] += n;
+  // Each question counts the same: with several answers, their points are averaged.
+  const chosen = questions.filter((q) => answers[q.key]).flatMap((q) => answers[q.key].map((v) => ({ q, o: q.options.find((o) => o.value === v), share: 1 / answers[q.key].length })));
+  for (const { o, share } of chosen) for (const [k, n] of Object.entries(o.points || {})) if (k in scores) scores[k] += n * share;
+  if ("mixed" in scores && questions.some((q) => q.multiple && (answers[q.key] || []).length > 1)) scores.mixed = 1;
 
   const ranked = DATA.approaches.filter((a) => a.main).sort((a, b) => scores[b.key] - scores[a.key]);
   const [top, next] = ranked;
@@ -100,10 +113,10 @@
   box.append(el("h2", { textContent: "Your answers" }));
   const list = el("dl", { className: "agile-answers" });
   for (const q of questions) {
-    const o = q.options.find((x) => x.value === answers[q.key]);
+    const texts = (answers[q.key] || []).map((v) => q.options.find((x) => x.value === v).text);
     list.append(el("div", { className: "agile-answer" },
       el("dt", { textContent: q.title }),
-      el("dd", { textContent: o ? o.text : "Not answered" }),
+      el("dd", {}, ...(texts.length ? texts.map((t) => el("span", { className: "agile-answer-value", textContent: t })) : ["Not answered"])),
       el("dd", { className: "agile-change" }, el("a", { href: `/agile/${q.key}/${query({ from: "result" })}` }, "Change", el("span", { className: "visually-hidden", textContent: ` your answer to: ${q.title}` }))),
     ));
   }

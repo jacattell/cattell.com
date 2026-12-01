@@ -255,6 +255,8 @@ a.button:focus-visible { color: var(--focus-text); background: var(--focus); box
 .agile-option { margin-bottom: 0.6rem; }
 .agile-option .choice { margin-bottom: 0; }
 .agile-option-hint { margin: 0 0 0 2.5rem; }
+.agile-or { margin: 0.25rem 0 0.6rem; }
+.agile-answer-value { display: block; }
 .agile-error-summary { border: 0.3rem solid var(--error); padding: 1rem 1.25rem; margin: 1.5rem 0 0; }
 .agile-error-summary:focus { outline: 3px solid var(--focus); outline-offset: 0; }
 .agile-error-title { margin: 0 0 0.75rem; font-size: 1.4rem; }

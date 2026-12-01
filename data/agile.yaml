@@ -7,7 +7,8 @@
 questions:
   - key: phase
     title: "What stage is the work at?"
-    hint: "If you use the phases in the GOV.UK Service Manual, they are in brackets."
+    multiple: true
+    hint: "Select all that apply. If you use the phases in the GOV.UK Service Manual, they are in brackets."
     options:
       - value: discovery
         text: "Finding out what the problem is and who has it (discovery)"
@@ -31,10 +32,13 @@ questions:
         points: {}
       - value: unsure
         text: "I do not know"
+        exclusive: true
         points: {}
 
   - key: work
-    title: "What is most of the team's work like?"
+    title: "What is the team's work like?"
+    multiple: true
+    hint: "Select all that apply."
     options:
       - value: planned
         text: "Building new features towards a goal"
@@ -45,10 +49,6 @@ questions:
         hint: "For example, support, fixes or operational work."
         points: { kanban: 4, waterfall: -5 }
         why: "Your work arrives without warning, so a continuous flow suits it better than sprints."
-      - value: mix
-        text: "A mix of planned and unplanned work"
-        points: { scrumkanban: 3, kanban: 1 }
-        why: "Your work is a mix of planned and unplanned, so you need regular planning and room for interruptions."
       - value: learning
         text: "Research, prototypes and testing ideas"
         points: { leanux: 3, kanban: 1, waterfall: -5 }
@@ -246,6 +246,11 @@ approaches:
     watch: "It can add a lot of process. Reduce the links between teams first, and use the smallest part of SAFe that solves your problem."
     link: "https://framework.scaledagile.com/"
     linktext: "SAFe website"
+  - key: mixed
+    addon: 1
+    list: false
+    name: "Mixed work"
+    summary: "Your work is a mix. Consider splitting it into separate streams, for example research and delivery, each with its own approach. Or use Kanban, which copes well with mixed work."
   - key: keep
     addon: 2
     list: false
