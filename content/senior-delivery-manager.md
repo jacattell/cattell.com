@@ -75,7 +75,7 @@ Most resources come from the [DWP Digital Delivery Profession Learning and Devel
 ### Module 1: GOV.UK Service Standard (days 1 to 2)
 
 - **Learn:** [Service Standard](https://www.gov.uk/service-manual/service-standard); [What happens at a service assessment](https://www.gov.uk/service-manual/digital-by-default/awarding-the-standard); [GDS Service Manual](https://www.gov.uk/service-manual); [Government Design Principles](https://www.gov.uk/guidance/government-design-principles); [The Hidden Obstacles to Government Digital Transformation](https://www.instituteforgovernment.org.uk/sites/default/files/publications/Digital_Transformation_final_WEB.pdf); book: Andrew Greenway, Ben Terrett, Mike Bracken and Tom Loosemore, *Digital Transformation at Scale*.
-- **Do:** read 3 published assessment reports (alpha, beta and live). Write how you would show evidence for points 6, 7 and 14.
+- **Do:** read 3 [published assessment reports](https://www.gov.uk/service-standard-reports) (alpha, beta and live). Write how you would show evidence for points 6, 7 and 14.
 - **Share:** ask someone who has been through an assessment what the panel asked.
 
 ### Module 2: Agile and Lean practices (days 3 to 4)
