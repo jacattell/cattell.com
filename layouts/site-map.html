@@ -1,0 +1,9 @@
+{{ define "main" }}
+<article class="prose site-map">
+  <h1>{{ .Title }}</h1>
+  {{- with .Params.lede }}<p class="lede">{{ . }}</p>{{ end }}
+  <ul>
+    <li><a href="/">Home</a>{{ partial "site-map-list.html" (site.Home.Pages.ByTitle) }}</li>
+  </ul>
+</article>
+{{ end }}
