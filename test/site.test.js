@@ -217,3 +217,14 @@ test("there is no Hidden pages page, but the pages in that folder still work", (
   assert.match(read(path.join(OUT, "_redirects")), /^\/how-to \/ 301$/m);
   assert.match(read(path.join(OUT, "_redirects")), /^\/hidden\/ \/ 301$/m, "the old Hidden pages address goes to the home page");
 });
+
+test("the /sitemap/ page lists every page in sitemap.xml, and is linked from every page", () => {
+  const html = page("/sitemap/");
+  const links = new Set([...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]));
+  const sitemap = read(path.join(OUT, "sitemap.xml"));
+  const urls = [...sitemap.matchAll(/<loc>https:\/\/www\.cattell\.com([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(urls.length > 50, `${urls.length} addresses in sitemap.xml`);
+  for (const url of urls) if (!url.startsWith("/archive/") && url !== "/sitemap/") assert.ok(links.has(url), `/sitemap/ links to ${url}`);
+  assert.ok(!links.has("/hidden/bitwarden-desktop-upgrade/") && !links.has("/archive/"), "leaves out hidden pages and the archive");
+  assert.match(page("/"), /<a href="\/sitemap\/">Sitemap<\/a>/);
+});
