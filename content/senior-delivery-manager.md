@@ -2,6 +2,7 @@
 title: "Senior delivery manager refresher curriculum"
 lede: "An 18-day, full-time refresher course for senior delivery managers, based on the government's skills framework."
 description: "An 18-day, full-time refresher course for senior delivery managers. It covers the Government Digital and Data Profession Capability Framework skills, with free and paid resources."
+noindex: true
 ---
 
 I made this plan to refresh my skills before starting a new senior delivery manager role. It runs for 18 working days, from Friday 4 December to Thursday 31 December 2026. It skips weekends and the bank holidays on 25 December, 28 December and 1 January.
