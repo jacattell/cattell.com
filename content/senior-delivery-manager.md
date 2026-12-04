@@ -87,7 +87,7 @@ Expert level means you coach and lead teams, change the approach to fit each tea
 - **Learn, complexity and scale:** [A Leader's Framework for Decision Making](https://hbr.org/2007/11/a-leaders-framework-for-decision-making) (Cynefin); book: Matthew Skelton and Manuel Pais, *Team Topologies*; [LeSS](https://less.works/) and [SAFe](https://scaledagileframework.com/) overviews.
 - **Learn, coaching teams:** book: Lyssa Adkins, *Coaching Agile Teams*; book: Esther Derby and Diana Larsen, *Agile Retrospectives*; [Retromat](https://retromat.org/); [Professional Agile Leadership](https://www.scrum.org/professional-agile-leadership-certification) reading list.
 - **Courses:** [Working with Agile](https://civilservicelearning.civilservice.gov.uk/learning-opportunities/working-agile) (civil service login); [Agile Fundamentals](https://app.pluralsight.com/library/courses/agile-fundamentals) (paid).
-- **Do:** run [the coin flip game](https://netmind.net/en/learn-with-the-penny-game/). Place 3 past projects on the Cynefin framework. Write a team charter with the [Team Charter Canvas](https://www.scrum.org/resources/blog/scrum-team-charter-canvas).
+- **Do:** run [the coin flip game](https://www.sessionlab.com/methods/ubyljf). Place 3 past projects on the Cynefin framework. Write a team charter with the [Team Charter Canvas](https://www.scrum.org/resources/blog/scrum-team-charter-canvas).
 - **Share:** join an [Agile in the Ether](https://agileintheether.co.uk/) meetup.
 
 ### Module 3: Planning (days 5 to 6)
