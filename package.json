@@ -8,9 +8,8 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "dev": "node scripts/prepare.mjs && hugo server",
+    "dev": "hugo server",
     "test": "node scripts/build.mjs && node --test \"test/*.test.js\"",
-    "admin:css": "node scripts/admin-css.mjs",
-    "archive:fetch": "node scripts/archive/fetch-bluesky.js && node scripts/archive/fetch-mastodon.js && npm --prefix scripts run fetch-media"
+    "admin:css": "node scripts/admin-css.mjs"
   }
 }

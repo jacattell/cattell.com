@@ -1,9 +1,8 @@
 {{- /* One level of the /sitemap/ page. Lists pages, then each section with its own pages inside.
-     Leaves out the same pages as sitemap.xml, plus the social media archive (not linked from anywhere)
-     and the sitemap page itself. Built from the content, so it is always up to date. */ -}}
+     Leaves out the same pages as sitemap.xml, and the sitemap page itself. Built from the content, so it is always up to date. */ -}}
 {{- $listed := slice }}
 {{- range . }}
-  {{- if not (or .Params.noindex (hasPrefix .RelPermalink "/hidden/") (hasPrefix .RelPermalink "/archive/") (eq .RelPermalink "/sitemap/")) }}
+  {{- if not (or .Params.noindex (hasPrefix .RelPermalink "/hidden/") (eq .RelPermalink "/sitemap/")) }}
     {{- $listed = $listed | append . }}
   {{- end }}
 {{- end }}

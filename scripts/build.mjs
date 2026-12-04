@@ -1,4 +1,4 @@
-// Builds the website into public/: prepares the archive, then runs Hugo.
+// Builds the website into public/ with Hugo.
 // Needs Node only. If the Hugo version in .hugo-version isn't installed, it is
 // downloaded from Hugo's GitHub releases and checked against the published
 // checksums first (on Linux and macOS). No npm packages.
@@ -7,7 +7,6 @@ import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { prepare } from "./prepare.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const want = fs.readFileSync(path.join(root, ".hugo-version"), "utf8").trim();
@@ -39,7 +38,5 @@ async function download() {
 }
 
 const hugo = installed("hugo") ? "hugo" : await download();
-const { items, pages } = prepare();
-console.log(`Archive: ${items} posts on ${pages} pages`);
 fs.rmSync(path.join(root, "public"), { recursive: true, force: true });
 execFileSync(hugo, ["--gc", "--minify", "--panicOnWarning"], { stdio: "inherit", cwd: root });

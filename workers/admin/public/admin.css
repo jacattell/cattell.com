@@ -212,7 +212,7 @@ main:focus { outline: none; }
 .sidebar a[aria-current]::before { content: "▸ "; }
 
 /* ---------- forms and buttons ---------- */
-.site-form, .archive-search { max-width: var(--measure); margin-top: 2rem; }
+.site-form { max-width: var(--measure); margin-top: 2rem; }
 .field { margin: 0 0 2rem; }
 fieldset { border: 0; padding: 0; margin: 0 0 2rem; min-width: 0; }
 legend { padding: 0; }
@@ -244,18 +244,6 @@ textarea { resize: vertical; }
 .button-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1rem; }
 .trap { position: absolute; left: -9999em; }
 .human-check { margin: 0 0 2rem; }
-
-/* ---------- social media archive ---------- */
-.post { max-width: var(--measure); padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
-.post > :last-child { margin-bottom: 0; }
-.post-meta { color: var(--muted); margin-bottom: 0.5rem; font-size: 1rem; }
-.post-text { white-space: pre-line; }
-.post-images { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.post-images li { margin: 0; }
-.post-images img { display: block; width: 9rem; height: 9rem; object-fit: cover; border: 1px solid var(--line); }
-.post-extra, .post-on { font-size: 1rem; margin-bottom: 0.4rem; }
-.archive-status { font-weight: 700; margin-top: 1rem; }
-.post:focus-visible { outline-offset: 0.5rem; }
 
 /* ---------- motion, high contrast, print ---------- */
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }

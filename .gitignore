@@ -2,8 +2,6 @@ node_modules/
 /public/
 /resources/
 .hugo_build.lock
-assets/generated/
-static/archive/posts.json
 .env
 .wrangler/
 .dev.vars

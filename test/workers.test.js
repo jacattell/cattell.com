@@ -261,3 +261,37 @@ test("editor preview: Markdown is rendered, but no HTML or unsafe links get thro
   for (const bad of ["javascript:x", " javascript:x", "//evil.example", "data:text/html,x", "vbscript:x"]) assert.equal(safeUrl(bad), null, bad);
   for (const ok of ["https://a.b", "mailto:a@b.c", "/week-notes/", "#top"]) assert.equal(safeUrl(ok), ok);
 });
+
+test("forms stop reading a request that is too big", async () => {
+  const { readBytes, readText, readForm } = await import("../workers/shared/body.js");
+  // A body that never ends: reading must stop at the limit, not run out of memory.
+  let sent = 0;
+  let cancelled = false;
+  const endless = () => new ReadableStream({
+    pull(c) { sent += 16_384; c.enqueue(new Uint8Array(16_384).fill(97)); },
+    cancel() { cancelled = true; },
+  });
+  const post = (body, headers = {}) => new Request("https://api.cattell.com/form", { method: "POST", headers, body, duplex: "half" });
+  assert.equal(await readBytes(post(endless()), 64 * 1024), null);
+  assert.ok(sent <= 64 * 1024 + 5 * 16_384, `stopped early (read ${sent} bytes)`);
+  assert.ok(cancelled, "the rest of the upload is abandoned");
+  // A request that says up front it is too big isn't read at all.
+  const declared = post(endless(), { "Content-Length": "999999" });
+  assert.equal(await readText(declared, 1000), null);
+  assert.equal(declared.bodyUsed, false);
+  // Ordinary requests read as before, including non-English text.
+  assert.equal(await readText(post("héllo ✓"), 100), "héllo ✓");
+  assert.equal(await readText(post("x".repeat(100)), 100), "x".repeat(100));
+  assert.equal(await readText(post("x".repeat(101)), 100), null);
+  assert.equal(await readText(new Request("https://api.cattell.com/form", { method: "POST" }), 100), "");
+  const form = await readForm(post(new URLSearchParams({ form: "contact", message: "héllo ✓" })), 1000);
+  assert.deepEqual(Object.fromEntries(form), { form: "contact", message: "héllo ✓" });
+  const multi = new FormData();
+  multi.set("message", "from a multipart form");
+  assert.equal((await readForm(post(multi), 2000)).get("message"), "from a multipart form");
+
+  // The forms use it.
+  const { handleForm } = await import("../workers/public/src/forms.js");
+  const bigForm = await handleForm(post(endless(), { "Content-Type": "application/x-www-form-urlencoded", "CF-Connecting-IP": "198.51.100.78" }), {});
+  assert.match(await bigForm.text(), /too long to send/);
+});

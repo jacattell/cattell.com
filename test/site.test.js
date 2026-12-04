@@ -13,10 +13,10 @@ const headers = read(path.join(OUT, "_headers"));
 const csp = /Content-Security-Policy: (.+)/.exec(headers)[1];
 
 test("the site has its main pages", () => {
-  for (const url of ["/", "/delivery/", "/week-notes/", "/week-notes/2026/46/", "/week-notes/2026/", "/unconference/", "/unconference/basics/", "/agile/", "/agile/phase/", "/agile/result/", "/archive/", "/archive/2012/page-2/", "/contact/", "/contact/thanks/", "/feedback/", "/feedback/thanks/", "/accessibility/", "/privacy/", "/hidden/bitwarden-desktop-upgrade/", "/404.html"]) {
+  for (const url of ["/", "/delivery/", "/week-notes/", "/week-notes/2026/46/", "/week-notes/2026/", "/unconference/", "/unconference/basics/", "/agile/", "/agile/phase/", "/agile/result/", "/contact/", "/contact/thanks/", "/feedback/", "/feedback/thanks/", "/accessibility/", "/privacy/", "/hidden/bitwarden-desktop-upgrade/", "/404.html"]) {
     assert.ok(fs.existsSync(path.join(OUT, url, url.endsWith(".html") ? "" : "index.html")), url);
   }
-  assert.ok(pages.length > 250, `${pages.length} pages`);
+  assert.ok(pages.length > 90, `${pages.length} pages`);
 });
 
 test("every page: language, title, one main heading, skip link, landmarks", () => {
@@ -165,7 +165,7 @@ test("hidden pages and thank-you pages are kept out of search engines and the si
   for (const url of ["/hidden/bitwarden-desktop-upgrade/", "/contact/thanks/"]) assert.match(page(url), /<meta name="robots" content="noindex, nofollow">/, url);
   assert.doesNotMatch(page("/"), /<meta name="robots"/);
   const sitemap = read(path.join(OUT, "sitemap.xml"));
-  assert.doesNotMatch(sitemap, /\/hidden\/|\/(contact|feedback)\/thanks\/|\/archive\/20/);
+  assert.doesNotMatch(sitemap, /\/hidden\/|\/(contact|feedback)\/thanks\//);
   assert.match(sitemap, /https:\/\/www\.cattell\.com\/delivery\//);
 });
 
@@ -178,13 +178,13 @@ test("Ask my AI is gone: no page, no reading list, no links, and its old address
   assert.match(r, /^\/chat-context\.txt \/ 301$/m);
 });
 
-test("the archive shows only local pictures, and its search data matches", () => {
-  const html = page("/archive/");
-  assert.match(html, /<form class="archive-search" role="search" hidden>/);
-  for (const [, src] of html.matchAll(/<img src="([^"]+)"/g)) assert.ok(src.startsWith("/assets/archive/"), src);
-  const posts = JSON.parse(read(path.join(OUT, "archive", "posts.json")));
-  assert.ok(posts.length > 40000);
-  for (const p of posts) for (const pic of p.pictures) assert.ok(pic.src.startsWith("/") && fs.existsSync(path.join("static", pic.src)), pic.src);
+test("the social media archive is gone, and its old addresses redirect home", () => {
+  assert.ok(!fs.existsSync(path.join(OUT, "archive")), "no /archive/ pages");
+  assert.ok(!fs.existsSync(path.join(OUT, "assets", "archive")), "no archive images");
+  assert.ok(!fs.existsSync("archive-data"), "no archive data");
+  const r = read(path.join(OUT, "_redirects"));
+  assert.match(r, /^\/archive \/ 301$/m);
+  assert.match(r, /^\/archive\/\* \/ 301$/m);
 });
 
 test("the accessibility statement and privacy notice are linked from every page", () => {
@@ -223,7 +223,7 @@ test("the /sitemap/ page lists every page in sitemap.xml, and is linked from eve
   const sitemap = read(path.join(OUT, "sitemap.xml"));
   const urls = [...sitemap.matchAll(/<loc>https:\/\/www\.cattell\.com([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.ok(urls.length > 50, `${urls.length} addresses in sitemap.xml`);
-  for (const url of urls) if (!url.startsWith("/archive/") && url !== "/sitemap/") assert.ok(links.has(url), `/sitemap/ links to ${url}`);
-  assert.ok(!links.has("/hidden/bitwarden-desktop-upgrade/") && !links.has("/archive/"), "leaves out hidden pages and the archive");
+  for (const url of urls) if (url !== "/sitemap/") assert.ok(links.has(url), `/sitemap/ links to ${url}`);
+  assert.ok(!links.has("/hidden/bitwarden-desktop-upgrade/"), "leaves out hidden pages");
   assert.match(page("/"), /<a href="\/sitemap\/">Sitemap<\/a>/);
 });
