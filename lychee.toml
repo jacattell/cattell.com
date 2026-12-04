@@ -33,6 +33,8 @@ exclude = [
   '^https?://civilservicelearning\.civilservice\.gov\.uk/',
   '^https?://blog\.weareconvivio\.com/',
   '^https?://gary\.thewilliams\.ie/',
+  '^https?://camdocs\.camden\.gov\.uk/',
+  '^https?://jobs\.derbyshire\.gov\.uk/',
   # The forms' own address only accepts form submissions (POST), so a plain
   # visit always gets "405 Method Not Allowed". The tests check the forms.
   '^https://api\.cattell\.com/',
