@@ -1,4 +1,4 @@
-// cattell-public: https://api.cattell.com (contact and feedback forms). See README.md, "Switching over".
+// cattell-public: https://api.cattell.com (contact and feedback forms), and https://mta-sts.cattell.com (email policy file). See README.md, "Switching over".
 // Secrets (Cloudflare → Workers → cattell-public → Settings → Variables and Secrets), never here:
 //   RESEND_API_KEY, FORM_TO, TURNSTILE_SITE_KEY, TURNSTILE_SECRET_KEY
 {
@@ -7,11 +7,15 @@
   "compatibility_date": "2026-11-01",
   "workers_dev": false,
   "preview_urls": false,
-  "routes": [{ "pattern": "api.cattell.com", "custom_domain": true }],
+  "routes": [
+    { "pattern": "api.cattell.com", "custom_domain": true },
+    { "pattern": "mta-sts.cattell.com", "custom_domain": true }
+  ],
   "observability": { "enabled": true, "redact_query_string": true, "logs": { "invocation_logs": false } },
   "vars": {
     "SITE": "https://www.cattell.com",
-    "API_HOST": "api.cattell.com"
+    "API_HOST": "api.cattell.com",
+    "MTA_STS_HOST": "mta-sts.cattell.com"
   },
   // Firm per-visitor limits, shared by every copy of the Worker.
   "ratelimits": [

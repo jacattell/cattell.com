@@ -6,6 +6,7 @@ import fs from "node:fs";
 
 import publicWorker, { fromSite } from "../workers/public/src/index.js";
 import { handleForm, validateForm } from "../workers/public/src/forms.js";
+import { MTA_STS_POLICY } from "../workers/public/src/mta-sts.js";
 import adminWorker, { handle as adminHandle, sameSite, PAGE_CSP } from "../workers/admin/src/index.js";
 import { verifyAccess, resetKeyCache } from "../workers/admin/src/access.js";
 import { pkcs1ToPkcs8, appJwt, importPrivateKey, resetTokenCache } from "../workers/admin/src/github.js";
@@ -35,6 +36,26 @@ test("public API: only the website may use it, only on api.cattell.com, with sec
   assert.equal(fromSite(new Request(SITE, { headers: { Origin: "https://www.cattell.com.evil.example" } }), {}), false);
   const config = fs.readFileSync("workers/public/wrangler.jsonc", "utf8");
   assert.doesNotMatch(config, /"kv_namespaces"|"d1_databases"|"services"/, "the public Worker has no storage and no link to the admin Worker");
+});
+
+test("public: MTA-STS policy only on mta-sts.cattell.com, covering every Google MX", async () => {
+  const call = (url, init = {}) => publicWorker.fetch(new Request(url, init), {}, ctx());
+  const r = await call("https://mta-sts.cattell.com/.well-known/mta-sts.txt");
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get("Content-Type"), /^text\/plain/);
+  assert.equal(r.headers.get("X-Content-Type-Options"), "nosniff");
+  const body = await r.text();
+  assert.equal(body, MTA_STS_POLICY);
+  assert.ok(body.startsWith("version: STSv1\r\n"), "version must be the first line");
+  assert.match(body, /\r\nmode: (testing|enforce)\r\n/);
+  assert.match(body, /\r\nmax_age: \d+\r\n/);
+  const mx = [...body.matchAll(/^mx: (.+)$/gm)].map((m) => m[1].trim());
+  const covers = (host) => mx.some((p) => p === host || (p.startsWith("*.") && host.endsWith(p.slice(1)) && !host.slice(0, -p.length + 1).includes(".")));
+  for (const host of ["smtp.google.com", "aspmx.l.google.com", "alt1.aspmx.l.google.com", "alt4.aspmx.l.google.com"]) assert.ok(covers(host), host);
+  assert.equal((await call("https://mta-sts.cattell.com/")).status, 404, "nothing else on that address");
+  assert.equal((await call("https://mta-sts.cattell.com/form", { method: "POST" })).status, 404, "no forms on that address");
+  assert.equal((await call("https://mta-sts.cattell.com/.well-known/mta-sts.txt", { method: "POST" })).status, 405);
+  assert.equal((await call("https://api.cattell.com/.well-known/mta-sts.txt")).status, 404, "policy only on its own address");
 });
 
 // ---------- public: forms ----------

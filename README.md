@@ -8,6 +8,7 @@ James Arthur Cattell's personal website, rebuilt in November 2026 with security 
 | --- | --- | --- | --- |
 | www.cattell.com | The website: plain files, no code runs | `content/`, `layouts/`, `assets/`, `static/` | Cloudflare Pages |
 | api.cattell.com | The contact and feedback forms | `workers/public/` | Cloudflare Worker `cattell-public` |
+| mta-sts.cattell.com | The email MTA-STS policy file only | `workers/public/src/mta-sts.js` | Cloudflare Worker `cattell-public` |
 
 Why it is built this way:
 
