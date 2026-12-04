@@ -131,11 +131,11 @@ test("admin: Access sign-ins are checked: signature, audience, issuer, expiry an
   assert.equal(await verifyAccess(signed(none), accessEnv, certs), null, "unsigned tokens");
 });
 
-test("admin: every page and API needs the sign-in, except uploads, which need the archive key", async () => {
+test("admin: every page and API needs the sign-in", async () => {
   resetKeyCache();
   const assets = { fetch: async () => new Response("<h1>Admin</h1>", { headers: { "Content-Type": "text/html" } }) };
-  const env = { ...accessEnv, ASSETS: assets, SESSIONS: null, ARCHIVE_KEY: "k".repeat(40) };
-  for (const path of ["/", "/sessions/", "/edit.js", "/api/me", "/api/sessions"]) {
+  const env = { ...accessEnv, ASSETS: assets };
+  for (const path of ["/", "/edit.js", "/api/me", "/api/notes", "/api/upload"]) {
     const res = await adminHandle(signed(null, {}, `https://admin.cattell.com${path}`), env, certs);
     assert.equal(res.status, 403, path);
   }
@@ -143,16 +143,12 @@ test("admin: every page and API needs the sign-in, except uploads, which need th
   const me = await adminHandle(signed(accessJwt(), {}, "https://admin.cattell.com/api/me"), env, certs);
   assert.deepEqual(await me.json(), { email: "james@example.com", github: false });
   assert.equal((await adminHandle(signed(accessJwt(), {}, "https://cattell-admin.workers.dev/"), env, certs)).status, 404);
-  const upload = await adminHandle(new Request("https://admin.cattell.com/api/upload", { method: "POST", body: "{}" }), env, certs);
-  assert.equal(upload.status, 503, "reaches the upload code without Access (no database in this test)");
-  const wrongKey = await adminHandle(new Request("https://admin.cattell.com/api/upload", { method: "POST", headers: { Authorization: "Bearer nope" }, body: "{}" }), { ...env, SESSIONS: {} }, certs);
-  assert.equal(wrongKey.status, 401);
 });
 
 test("admin: changes must come from the admin pages themselves", async () => {
   resetKeyCache();
-  const env = { ...accessEnv, SESSIONS: {} };
-  const del = (headers) => adminHandle(signed(accessJwt(), { method: "DELETE", headers }, "https://admin.cattell.com/api/session?id=code:abcdefgh"), env, certs);
+  const env = { ...accessEnv };
+  const del = (headers) => adminHandle(signed(accessJwt(), { method: "POST", headers }, "https://admin.cattell.com/api/note"), env, certs);
   assert.equal((await del({})).status, 403, "no header");
   assert.equal((await del({ "X-Admin": "1", Origin: "https://evil.example" })).status, 403, "other site");
   assert.equal(sameSite(new Request("https://admin.cattell.com/api/x", { method: "POST", headers: { "X-Admin": "1", Origin: "https://admin.cattell.com" } })), true);
@@ -243,22 +239,4 @@ test("editor preview: Markdown is rendered, but no HTML or unsafe links get thro
   assert.match(html, /&lt;script&gt;/, "HTML is shown as text");
   for (const bad of ["javascript:x", " javascript:x", "//evil.example", "data:text/html,x", "vbscript:x"]) assert.equal(safeUrl(bad), null, bad);
   for (const ok of ["https://a.b", "mailto:a@b.c", "/week-notes/", "#top"]) assert.equal(safeUrl(ok), ok);
-});
-
-test("sessions archive: the Worker removes secrets itself, even if the upload script didn't", async () => {
-  const { validateUpload } = await import("../workers/admin/src/sessions.js");
-  const key = "sk-ant-api03-" + "a1B2".repeat(12);
-  const { upload } = validateUpload({
-    source: "code",
-    id: "session-12345678",
-    title: `Rotate ${key}`,
-    messages: [
-      { kind: "result", text: `ANTHROPIC_API_KEY=${key}` },
-      { kind: "prompt", text: "Ordinary words, a path /home/james/site and a date 2026-11-22 stay." },
-    ],
-  });
-  assert.doesNotMatch(JSON.stringify(upload), new RegExp(key), "the key is not stored anywhere");
-  assert.match(upload.messages[0].text, /\[secret removed\]/);
-  assert.match(upload.title, /\[secret removed\]/);
-  assert.equal(upload.messages[1].text, "Ordinary words, a path /home/james/site and a date 2026-11-22 stay.");
 });

@@ -1,6 +1,6 @@
 // cattell-admin: https://admin.cattell.com, behind Cloudflare Access. See README.md, "Admin tools".
 // Secrets (Cloudflare → Workers → cattell-admin → Settings → Variables and Secrets), never here:
-//   GITHUB_APP_PRIVATE_KEY, ARCHIVE_KEY
+//   GITHUB_APP_PRIVATE_KEY
 // Settings set in the dashboard and kept between deploys ("keep_vars"):
 //   ADMIN_EMAILS (your Google email), ACCESS_TEAM (e.g. cattell.cloudflareaccess.com), ACCESS_AUD,
 //   GITHUB_APP_ID, GITHUB_APP_INSTALLATION_ID
@@ -19,6 +19,5 @@
     "SITE": "https://www.cattell.com",
     "REPO": "jacattell/cattell.com"
   },
-  "keep_vars": true,
-  "d1_databases": [{ "binding": "SESSIONS", "database_name": "cattell-sessions", "database_id": "0397570f-5ed6-4b43-b767-cec9ae7f7136" }]
+  "keep_vars": true
 }

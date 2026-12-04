@@ -290,6 +290,4 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 .chat-item { padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
 .chat-first { display: block; color: var(--muted); }
 .chat-record { max-width: var(--measure); }
-.session-extra { border-left: 0.3rem solid var(--line); padding-left: 1rem; color: var(--muted); }
-.session-extra-text { white-space: pre-wrap; font-family: ui-monospace, Consolas, monospace; font-size: 0.9rem; }
 mark { background: var(--focus); color: var(--focus-text); }

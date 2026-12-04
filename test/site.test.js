@@ -158,7 +158,6 @@ test("old addresses redirect, including every old week note address and the old 
   assert.match(r, /^\/weeknotes \/week-notes\/ 301$/m);
   assert.match(r, /^\/week-notes\/2026-week-07 \/week-notes\/2026\/7\/ 301$/m);
   assert.match(r, /^\/week-notes\/2026-week-7\/ \/week-notes\/2026\/7\/ 301$/m);
-  assert.match(r, /^\/edit\/sessions https:\/\/admin\.cattell\.com\/sessions\/ 301$/m);
   assert.match(r, /^\/govuk\/\* \/ 301$/m);
 });
 

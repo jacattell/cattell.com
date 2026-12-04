@@ -1,16 +1,11 @@
 // cattell-admin: https://admin.cattell.com — James's private tools.
 //   /            edit week notes (saves to GitHub as the cattellcom-editor app)
-//   /sessions/   search the Claude sessions archive
-//   /api/upload  where the session upload scripts send sessions (needs ARCHIVE_KEY)
 //
 // Two locks: Cloudflare Access lets only James through, and this Worker checks Access's
-// signed sign-in on every request, pages included. The one exception is /api/upload, which
-// Access lets through ("Bypass") so upload scripts can reach it: it needs the long ARCHIVE_KEY,
-// and it can only add sessions, never read them.
+// signed sign-in on every request, pages included.
 import { verifyAccess } from "./access.js";
 import { configured } from "./github.js";
 import { handleNotes } from "./notes.js";
-import { handleSessions, handleUpload } from "./sessions.js";
 import { json, secure } from "../../shared/http.js";
 
 // The admin pages: only their own scripts and styles, nothing from anywhere else.
@@ -29,8 +24,6 @@ export async function handle(request, env, fetcher = fetch) {
   const url = new URL(request.url);
   if (url.hostname !== (env.ADMIN_HOST || "admin.cattell.com")) return new Response("Not found", { status: 404 });
 
-  if (url.pathname === "/api/upload") return handleUpload(request, env);
-
   const who = await verifyAccess(request, env, fetcher);
   if (!who) return new Response("Not signed in. Go to https://admin.cattell.com to sign in.", { status: 403, headers: { "Content-Type": "text/plain; charset=utf-8" } });
 
@@ -42,7 +35,6 @@ export async function handle(request, env, fetcher = fetch) {
       if (!configured(env)) return json(503, { error: "Saving to GitHub isn't set up yet." });
       return handleNotes(action, request, env, fetcher);
     }
-    if (["sessions", "session", "message"].includes(action)) return handleSessions(action, request, env);
     return json(404, { error: "Not found." });
   }
 
