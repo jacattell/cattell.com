@@ -22,10 +22,20 @@ exclude = [
   '^https?://www\.staffsmoorlands\.gov\.uk/',
   '^https?://www\.wmjobs\.co\.uk/',
   '^https?://www\.pensionsdashboardsprogramme\.org\.uk/',
+  '^https?://www\.open\.edu/',
+  '^https?://www\.scrum\.org/',
+  '^https?://age-of-product\.com/',
+  '^https?://www\.boots\.com/',
   # These never answer the checker in time.
   '^https?://weeknot\.es/',
   '^https?://www\.davebriggs\.xyz/',
   '^https?://communityled\.world/',
+  '^https?://civilservicelearning\.civilservice\.gov\.uk/',
+  '^https?://blog\.weareconvivio\.com/',
+  '^https?://gary\.thewilliams\.ie/',
+  # The forms' own address only accepts form submissions (POST), so a plain
+  # visit always gets "405 Method Not Allowed". The tests check the forms.
+  '^https://api\.cattell\.com/',
 ]
 
 # "Too many requests" means the site is busy, not that the link is broken.

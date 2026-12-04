@@ -82,20 +82,20 @@ Most resources come from the [DWP Digital Delivery Profession Learning and Devel
 
 Expert level means you coach and lead teams, change the approach to fit each team, and try new ways of working.
 
-- **Learn, agile and Scrum:** [The Agile Manifesto](https://agilemanifesto.org/); [The Agile Manifesto for Public Services](https://scottcolfer.com/2017/06/03/agile-manifesto-public-services.html); [The Scrum Guide](https://www.scrum.org/resources/scrum-guide); [Scrum and XP from the Trenches](https://www.infoq.com/minibooks/scrum-xp-from-the-trenches-2/) (free ebook).
+- **Learn, agile and Scrum:** [The Agile Manifesto](https://agilemanifesto.org/); [The Agile Manifesto for Public Services](https://scottcolfer.github.io/2017/06/03/agile-manifesto-public-services.html); [The Scrum Guide](https://www.scrum.org/resources/scrum-guide); [Scrum and XP from the Trenches](https://www.infoq.com/minibooks/scrum-xp-from-the-trenches-2/) (free ebook).
 - **Learn, Kanban and Lean:** [Essential Kanban Condensed](https://kanbanbooks.com/essential-kanban-condensed/) (free ebook); book: Henrik Kniberg, *Lean from the Trenches*.
 - **Learn, complexity and scale:** [A Leader's Framework for Decision Making](https://hbr.org/2007/11/a-leaders-framework-for-decision-making) (Cynefin); book: Matthew Skelton and Manuel Pais, *Team Topologies*; [LeSS](https://less.works/) and [SAFe](https://scaledagileframework.com/) overviews.
 - **Learn, coaching teams:** book: Lyssa Adkins, *Coaching Agile Teams*; book: Esther Derby and Diana Larsen, *Agile Retrospectives*; [Retromat](https://retromat.org/); [Professional Agile Leadership](https://www.scrum.org/professional-agile-leadership-certification) reading list.
 - **Courses:** [Working with Agile](https://civilservicelearning.civilservice.gov.uk/learning-opportunities/working-agile) (civil service login); [Agile Fundamentals](https://app.pluralsight.com/library/courses/agile-fundamentals) (paid).
-- **Do:** run [the coin flip game](https://agilegameswithjames.com/penny-game/). Place 3 past projects on the Cynefin framework. Write a team charter with the [Team Charter Canvas](https://www.scrum.org/resources/blog/scrum-team-charter-canvas).
+- **Do:** run [the coin flip game](https://www.sessionlab.com/methods/ubyljf). Place 3 past projects on the Cynefin framework. Write a team charter with the [Team Charter Canvas](https://www.scrum.org/resources/blog/scrum-team-charter-canvas).
 - **Share:** join an [Agile in the Ether](https://agileintheether.co.uk/) meetup.
 
 ### Module 3: Planning (days 5 to 6)
 
 Expert level means you lead continual planning in very complex settings and coordinate dependencies across services.
 
-- **Learn:** book: Mike Cohn, *Agile Estimating and Planning*; book: Daniel Vacanti, *When Will It Be Done?*; book: Daniel Vacanti, *Actionable Agile Metrics for Predictability*; [Agile Planning Best Practice Guide](https://www.madetech.com/resources/books/agile-planning-whitepaper) by Made Tech (free ebook).
-- **Tools:** [Focused Objective](https://www.focusedobjective.com/w/support) free Monte Carlo forecasting spreadsheets.
+- **Learn:** book: Mike Cohn, *Agile Estimating and Planning*; book: Daniel Vacanti, *When Will It Be Done?*; book: Daniel Vacanti, *Actionable Agile Metrics for Predictability*.
+- **Tools:** [Focused Objective](https://www.focusedobjective.com/) free Monte Carlo forecasting spreadsheets.
 - **Course:** [Project Planning](https://civilservicelearning.civilservice.gov.uk/learning-opportunities/project-planning) (civil service login).
 - **Do:** write a release plan. Run a Monte Carlo forecast. Build a 3-team roadmap with a dependency map.
 
@@ -105,7 +105,7 @@ Expert level means you improve flow, handle the hardest risks and dependencies (
 
 - **Learn, constraints:** book: Eliyahu Goldratt, *The Goal*; book: Clarke Ching, *Rolling Rocks Downhill*.
 - **Learn, risk and dependencies:** [Understanding and Managing Risk](https://www.open.edu/openlearn/money-business/understanding-and-managing-risk/content-section-0) (Open University, free); [Managing Risk](https://www.scrum.org/resources/blog/managing-risk) (Scrum.org); [17 Kanban Dependency Management Hacks](https://www.solutioneers.co.uk/dependency-management-hacks/).
-- **Learn, DevOps and flow:** book: Gene Kim, Kevin Behr and George Spafford, *The Phoenix Project*; [A Field Guide to Continuous Delivery](https://www.madetech.com/resources/books/field-guide-to-continuous-delivery) by Made Tech (free ebook); [In Praise of Swarming](https://dannorth.net/2018/01/26/in-praise-of-swarming/).
+- **Learn, DevOps and flow:** book: Gene Kim, Kevin Behr and George Spafford, *The Phoenix Project*; book: Chris Blackburn, Emile Swarts and Scott Mason (Made Tech), *A Field Guide to Continuous Delivery*; [In Praise of Swarming](https://dannorth.net/2018/01/26/in-praise-of-swarming/).
 - **Do:** find the bottleneck in a past project. Build a RAID log (risks, assumptions, issues and dependencies). Draw a cumulative flow chart.
 
 ### Module 5: Communicating between the technical and non-technical (days 9 to 10)
@@ -113,7 +113,7 @@ Expert level means you improve flow, handle the hardest risks and dependencies (
 Expert level means you adapt to people at every level, manage expectations in high-risk conversations, and speak to large audiences.
 
 - **Learn, conversations and influence:** book: Kerry Patterson and others, *Crucial Conversations*; book: Robert Cialdini, *Influence*.
-- **Learn, facilitation:** [Liberating Structures](https://www.liberatingstructures.com/ls-menu/); [Gamestorming](https://gamestorming.com/); [Unlocking the Magic of Facilitation](https://www.facilitationmagic.com/) (pay what you want); [Facilitating Group Discussions](https://www.open.edu/openlearn/money-business/facilitating-group-discussions/content-section-0) (Open University, free); [SessionLab facilitation methods](https://www.sessionlab.com/library/iafmethods).
+- **Learn, facilitation:** [Liberating Structures](https://www.liberatingstructures.com/ls-menu/); [Gamestorming](https://gamestorming.com/); [Unlocking the Magic of Facilitation](https://impetus.gumroad.com/l/utmof) (pay what you want); [Facilitating Group Discussions](https://www.open.edu/openlearn/money-business/facilitating-group-discussions/content-section-0) (Open University, free); [SessionLab facilitation methods](https://www.sessionlab.com/library/iafmethods).
 - **Learn, visual and presenting:** book: Dan Roam, *The Back of the Napkin*; [PechaKucha](https://www.pechakucha.com/); [How to Avoid Death by PowerPoint](https://www.youtube.com/watch?v=Iwpi1Lm6dFo).
 - **Do:** write a 1-page update for senior leaders. Design a 60-minute workshop. Write a blog post or week note.
 - **Share:** give a 20-slide PechaKucha talk to a friend or colleague.
@@ -131,7 +131,7 @@ Practitioner level means you spot and fix team problems, use health checks, pick
 
 Practitioner level means you bring in the right people at the right time, and use evidence to decide whether to continue, change direction or stop.
 
-- **Learn, discovery:** [How the discovery phase works](https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works); [How to run a discovery](https://dfedigital.blog.gov.uk/2018/07/31/how-to-run-a-discovery-for-any-project-not-just-digital-ones/); [Ten things we learned during discovery](https://dwpdigital.blog.gov.uk/2017/12/18/ten-things-we-learned-during-discovery/); [Ten experiments to improve discovery](https://scottcolfer.com/2017/08/19/improve-discovery.html).
+- **Learn, discovery:** [How the discovery phase works](https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works); [How to run a discovery](https://dfedigital.blog.gov.uk/2018/07/31/how-to-run-a-discovery-for-any-project-not-just-digital-ones/); [Ten things we learned during discovery](https://dwpdigital.blog.gov.uk/2017/12/18/ten-things-we-learned-during-discovery/); [Ten experiments to improve discovery](https://scottcolfer.github.io/2017/08/19/improve-discovery.html).
 - **Learn, product and design:** book: Lou Downe, *Good Services*; book: Gojko Adzic, *Impact Mapping*; book: Jeff Patton, *User Story Mapping*; [Learning about users and their needs](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs); [Agile Product Ownership in a Nutshell](https://www.youtube.com/watch?v=502ILHjX9EE).
 - **Do:** write a go, pivot or stop paper for the end of a discovery. Make an impact map.
 
