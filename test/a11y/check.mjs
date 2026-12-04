@@ -18,10 +18,9 @@ const server = http.createServer((req, res) => {
 }).listen(0);
 const base = `http://localhost:${server.address().port}`;
 
-// Every page except the archive's year pages, of which two are checked.
+// Every page.
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
-const urls = walk(root).filter((f) => f.endsWith(".html")).map((f) => "/" + path.relative(root, f).replace(/index\.html$/, "").split(path.sep).join("/"))
-  .filter((u) => !/^\/archive\/\d{4}\//.test(u)).concat(["/archive/2012/", "/archive/2012/page-2/"]);
+const urls = walk(root).filter((f) => f.endsWith(".html")).map((f) => "/" + path.relative(root, f).replace(/index\.html$/, "").split(path.sep).join("/"));
 
 const browser = await chromium.launch();
 let failures = 0;
@@ -51,7 +50,7 @@ for (const colorScheme of ["light", "dark"]) {
   if ((await page.evaluate(() => document.activeElement.id)) !== "main") { failures++; console.log("✗ the skip link doesn't move focus to the main content"); }
   // Zoom: at 320 CSS pixels wide (400% zoom on a 1280px screen), nothing scrolls sideways.
   await page.setViewportSize({ width: 320, height: 800 });
-  for (const url of ["/", "/delivery/", "/week-notes/2025/42/", "/unconference/basics/", "/archive/", "/contact/"]) {
+  for (const url of ["/", "/delivery/", "/week-notes/2025/42/", "/unconference/basics/", "/contact/"]) {
     await page.goto(base + url);
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     if (wide > 1) { failures++; console.log(`✗ ${url} scrolls sideways at 320px wide (${wide}px)`); }

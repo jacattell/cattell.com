@@ -211,7 +211,7 @@ main:focus { outline: none; }
 .sidebar a[aria-current]::before { content: "▸ "; }
 
 /* ---------- forms and buttons ---------- */
-.site-form, .archive-search { max-width: var(--measure); margin-top: 2rem; }
+.site-form { max-width: var(--measure); margin-top: 2rem; }
 .field { margin: 0 0 2rem; }
 fieldset { border: 0; padding: 0; margin: 0 0 2rem; min-width: 0; }
 legend { padding: 0; }
@@ -289,18 +289,6 @@ a.button:focus-visible { color: var(--focus-text); background: var(--focus); box
 .agile-flow-branches { display: grid; gap: 1rem; margin-top: 0.75rem; }
 @media (min-width: 40rem) { .agile-flow-branches { grid-template-columns: 1fr 1fr; } }
 .agile-flow-branch { border: 2px dashed var(--border); padding: 0.75rem 1rem; background: var(--bg); }
-
-/* ---------- social media archive ---------- */
-.post { max-width: var(--measure); padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
-.post > :last-child { margin-bottom: 0; }
-.post-meta { color: var(--muted); margin-bottom: 0.5rem; font-size: 1rem; }
-.post-text { white-space: pre-line; }
-.post-images { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.post-images li { margin: 0; }
-.post-images img { display: block; width: 9rem; height: 9rem; object-fit: cover; border: 1px solid var(--line); }
-.post-extra, .post-on { font-size: 1rem; margin-bottom: 0.4rem; }
-.archive-status { font-weight: 700; margin-top: 1rem; }
-.post:focus-visible { outline-offset: 0.5rem; }
 
 /* ---------- motion, high contrast, print ---------- */
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }

@@ -19,8 +19,6 @@
 /assets/*
   Cache-Control: public, max-age=86400
 
-/archive/posts.json
-  X-Robots-Tag: noindex
 /hidden/*
   X-Robots-Tag: noindex, nofollow
 /contact/thanks/*
