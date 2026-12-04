@@ -4,7 +4,7 @@ description: "Answer 10 short questions to find an agile method or framework tha
 lede: "Answer 10 short questions about your team and your work. You'll get a suggested agile method or framework, and the reasons for it."
 ---
 
-This is for delivery managers and others who lead teams in UK government. It takes about 3 minutes.
+This is for delivery managers and others who lead teams in UK government.
 
 Agile is not always the answer. If the work is well understood and unlikely to change, the tool may suggest a plan-driven (waterfall) approach. If several teams work on one product, it suggests cutting the links between teams before adding a scaling framework.
 
