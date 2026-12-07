@@ -251,3 +251,16 @@ test("the contact form encrypts messages, and says so", () => {
   assert.doesNotMatch(html, /<script[^>]*src="[^"]*openpgp/, "the library loads only when someone starts writing");
   assert.doesNotMatch(page("/feedback/"), /data-encrypt/, "only the contact form");
 });
+
+test("the PGP key page shows the key, its fingerprint and a download, and the contact page links to it", () => {
+  const html = page("/pgp/");
+  const key = read("assets/pgp/james-cattell.asc").trim();
+  assert.match(html, /CF98 255A 3386 4726 AC95 781B ED21 1077 9F2B BB4A/);
+  const shown = /<pre class="pgp-key"><code>([^<]*)<\/code><\/pre>/.exec(html)?.[1] ?? "";
+  const decode = (t) => t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#43;/g, "+").replace(/&#34;/g, '"').replace(/&amp;/g, "&");
+  assert.equal(decode(shown), key, "the key as text");
+  assert.match(html, /<a href="\/pgp\/james-cattell\.asc" download>/);
+  assert.equal(read(path.join(OUT, "pgp", "james-cattell.asc")), read("assets/pgp/james-cattell.asc"), "the download is the same key");
+  assert.doesNotMatch(html, /PRIVATE KEY/);
+  assert.match(page("/contact/"), /<a href="\/pgp\/">public PGP key<\/a>/);
+});

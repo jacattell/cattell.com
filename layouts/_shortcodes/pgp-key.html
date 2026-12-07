@@ -1,0 +1,10 @@
+{{- /* James's public PGP key, from assets/pgp/james-cattell.asc (the same file the contact form uses).
+  {{< pgp-key "link" >}} gives a download link; {{< pgp-key >}} shows the key as text.
+  The file is published at /pgp/james-cattell.asc. */}}
+{{- $key := resources.Get "pgp/james-cattell.asc" }}
+{{- $file := $key | resources.Copy "pgp/james-cattell.asc" }}
+{{- if eq (.Get 0) "link" }}
+<p><a href="{{ $file.RelPermalink }}" download>Download my public key (james-cattell.asc, {{ len $key.Content }} bytes)</a></p>
+{{- else }}
+<pre class="pgp-key"><code>{{ $key.Content | strings.TrimSpace }}</code></pre>
+{{- end }}
