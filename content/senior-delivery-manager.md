@@ -9,6 +9,8 @@ I made this plan to refresh my skills before starting a new senior delivery mana
 
 You can use it too. Change the dates to suit you.
 
+Not sure where to start? [Take the senior delivery manager test](/senior-delivery-manager-test/). It gives you a study order, starting with your weakest skills.
+
 ## How to use this curriculum
 
 Each day is 7 hours. Each day follows the 70/20/10 model: most learning comes from doing, some from other people, and a little from reading and courses.

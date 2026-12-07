@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{- $data := hugo.Data.sdmtest }}
+<article class="prose">
+  <p class="crumb"><a href="/senior-delivery-manager/">Senior delivery manager refresher curriculum</a></p>
+  <h1>{{ .Title }}</h1>
+  {{- with .Params.lede }}<p class="lede">{{ . }}</p>{{ end }}
+  {{ .Content }}
+</article>
+<form class="site-form sdm-test" method="get" action="/senior-delivery-manager-test/result/">
+  {{- range $m, $module := $data.modules }}
+  <section aria-labelledby="module-{{ $module.key }}">
+    <h2 id="module-{{ $module.key }}">{{ add $m 1 }}. {{ $module.name }}</h2>
+    {{- range $module.questions }}
+    {{- $q := . }}
+    <fieldset class="field">
+      <legend class="sdm-question">{{ $q.title }}</legend>
+      {{- range $i, $o := $q.options }}
+      <label class="choice" for="{{ $q.key }}-{{ $o.value }}"><input type="radio" id="{{ $q.key }}-{{ $o.value }}" name="{{ $q.key }}" value="{{ $o.value }}"> {{ $o.text }}</label>
+      {{- end }}
+      <label class="choice" for="{{ $q.key }}-x"><input type="radio" id="{{ $q.key }}-x" name="{{ $q.key }}" value="x"> I do not know</label>
+    </fieldset>
+    {{- end }}
+  </section>
+  {{- end }}
+  <button type="submit" class="button">See my results</button>
+</form>
+{{ end }}
