@@ -4,6 +4,8 @@ description: "My public PGP key, where to get it, and how to use it to send me e
 lede: "Use my public key to send me messages that only I can read, and to check that files I sign really come from me."
 ---
 
+PGP stands for Pretty Good Privacy. It is a way to encrypt and sign messages.
+
 ## About the key
 
 - Name: James Cattell
