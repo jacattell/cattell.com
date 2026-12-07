@@ -46,7 +46,7 @@ These steps use GnuPG (`gpg`), which works on Linux, Mac and Windows.
    gpg --keyserver hkps://keys.openpgp.org --recv-keys CF98255A33864726AC95781BED2110779F2BBB4A
    ```
 
-2. Check the fingerprint matches the one on this page:
+2. Check the fingerprint matches the one shown above on this page:
 
    ```
    gpg --fingerprint james@cattell.com
