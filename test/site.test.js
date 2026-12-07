@@ -13,7 +13,7 @@ const headers = read(path.join(OUT, "_headers"));
 const csp = /Content-Security-Policy: (.+)/.exec(headers)[1];
 
 test("the site has its main pages", () => {
-  for (const url of ["/", "/delivery/", "/week-notes/", "/week-notes/2026/46/", "/week-notes/2026/", "/unconference/", "/unconference/basics/", "/agile/", "/agile/phase/", "/agile/result/", "/contact/", "/contact/thanks/", "/feedback/", "/feedback/thanks/", "/accessibility/", "/privacy/", "/hidden/bitwarden-desktop-upgrade/", "/404.html"]) {
+  for (const url of ["/", "/delivery/", "/week-notes/", "/week-notes/2026/46/", "/week-notes/2026/", "/unconference/", "/unconference/basics/", "/agile/", "/agile/phase/", "/agile/result/", "/contact/", "/contact/thanks/", "/feedback/", "/feedback/thanks/", "/accessibility/", "/privacy/", "/security-policy/", "/hidden/bitwarden-desktop-upgrade/", "/404.html"]) {
     assert.ok(fs.existsSync(path.join(OUT, url, url.endsWith(".html") ? "" : "index.html")), url);
   }
   assert.ok(pages.length > 90, `${pages.length} pages`);
@@ -192,6 +192,7 @@ test("the accessibility statement and privacy notice are linked from every page"
     const html = read(f);
     assert.match(html, /<a href="\/accessibility\/">Accessibility<\/a>/, f);
     assert.match(html, /<a href="\/privacy\/">Privacy<\/a>/, f);
+    assert.match(html, /<a href="\/security-policy\/">Security<\/a>/, f);
   }
   assert.match(page("/accessibility/"), /WCAG\) version 2\.2/);
 });
@@ -226,4 +227,12 @@ test("the /sitemap/ page lists every page in sitemap.xml, and is linked from eve
   for (const url of urls) if (url !== "/sitemap/") assert.ok(links.has(url), `/sitemap/ links to ${url}`);
   assert.ok(!links.has("/hidden/bitwarden-desktop-upgrade/"), "leaves out hidden pages");
   assert.match(page("/"), /<a href="\/sitemap\/">Sitemap<\/a>/);
+});
+
+test("security.txt points to the security policy and has not expired", () => {
+  const txt = read(path.join(OUT, ".well-known", "security.txt"));
+  assert.match(txt, /^Contact: https:\/\/www\.cattell\.com\/contact\/$/m);
+  assert.match(txt, /^Policy: https:\/\/www\.cattell\.com\/security-policy\/$/m);
+  const expires = new Date(/^Expires: (.+)$/m.exec(txt)[1]);
+  assert.ok(expires > new Date(), "security.txt Expires date has passed: update it");
 });
