@@ -1,5 +1,5 @@
 ---
-title: "Senior delivery manager test"
+title: "Senior delivery manager knowledge test"
 description: "A 33-question test based on the senior delivery manager refresher curriculum. Your results give you a study order, starting with your weakest skills."
 lede: "Answer 33 questions on the skills in the senior delivery manager curriculum. You will get a list of what to study, in order, starting with your weakest skills."
 noindex: true
