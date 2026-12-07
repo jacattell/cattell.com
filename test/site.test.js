@@ -265,3 +265,15 @@ test("the PGP key page shows the key, its fingerprint and a download, and the co
   assert.doesNotMatch(html, /PRIVATE KEY/);
   assert.match(page("/contact/"), /<a href="\/pgp\/">public PGP key<\/a>/);
 });
+
+test("every public page has a social media preview picture that exists", () => {
+  for (const f of pages) {
+    const html = read(f);
+    if (/<meta name="robots" content="noindex/.test(html) || f.endsWith("404.html")) continue;
+    const url = /<meta property="og:image" content="https:\/\/www\.cattell\.com(\/[^"]+\.(?:png|jpg))">/.exec(html)?.[1];
+    assert.ok(url, `${f} has an og:image on this site`);
+    assert.ok(fs.existsSync(path.join(OUT, url)), `${f}: ${url} exists`);
+    assert.match(html, /<meta property="og:image:alt" content="[^"]+">/, `${f} has og:image:alt`);
+    assert.match(html, /<meta name="twitter:card" content="summary_large_image">/, f);
+  }
+});

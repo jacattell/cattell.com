@@ -49,6 +49,7 @@ It started on Monday...
 | Week notes | `content/week-notes/` |
 | Unconference guide | `content/unconference/` |
 | Images | `static/assets/img/` |
+| Social media preview pictures | Drawn by Hugo for every public page: `layouts/_partials/social-image.html`, using the Inter font in `assets/social/`. To use your own picture, set `image` and `imagealt` in the page's front matter (1200 × 630 pixels). |
 | Menu, site settings | `hugo.toml` |
 | Page design | `layouts/` and `assets/css/site.css` |
 | Security headers | `static/_headers` |
