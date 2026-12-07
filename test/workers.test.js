@@ -279,6 +279,15 @@ test("editor preview: Markdown is rendered, but no HTML or unsafe links get thro
   for (const ok of ["https://a.b", "mailto:a@b.c", "/week-notes/", "#top"]) assert.equal(safeUrl(ok), ok);
 });
 
+test("editor preview: bare web addresses become links that cannot break out of href", () => {
+  // The text is escaped before addresses are turned into links, so quotes and < > in an
+  // address arrive already escaped. Escaping again would break addresses that contain &.
+  const html = renderMarkdown('see https://a.example/x"onmouseover="alert(1) and https://a.example/?a=1&b=2 and https://a.example/it\'s');
+  assert.doesNotMatch(html, /href="[^"]*"[^>]*onmouseover/, "a quote cannot end the href early");
+  assert.match(html, /<a href="https:\/\/a\.example\/\?a=1&amp;b=2">/, "& is escaped once, not twice");
+  assert.match(html, /<a href="https:\/\/a\.example\/it&#39;s">/);
+});
+
 test("forms stop reading a request that is too big", async () => {
   const { readBytes, readText, readForm } = await import("../workers/shared/body.js");
   // A body that never ends: reading must stop at the limit, not run out of memory.
