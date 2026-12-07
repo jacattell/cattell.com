@@ -59,11 +59,27 @@ test("public: MTA-STS policy only on mta-sts.cattell.com, covering every Google 
 });
 
 // ---------- public: forms ----------
+// A real message encrypted with James's public key ("Hello <b>"). See test/encryption.test.js.
+const PGP = [
+  "-----BEGIN PGP MESSAGE-----",
+  "",
+  "wV4DZ2citRrhnLcSAQdACpHUt/eoVhMHppwcgalslbuNSkM5hFBaMWyri7+b",
+  "gRAw0cArDtOu/iMXGgFh9yxcyPgKOM9/QGNiY/nwai/BA47+c3xINc4QPoYZ",
+  "x4YMvd6Y0joBJep0eRN/b0nGb57ZCNWTODvPjLqdo6wfCBzRqfd25OHW59ww",
+  "UDxvDBpQHl/TWbNA4ty+hBpuwRxW",
+  "=fTos",
+  "-----END PGP MESSAGE-----",
+].join("\r\n");
+
 const formReq = (fields, headers = {}) => new Request("https://api.cattell.com/form", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", "CF-Connecting-IP": ip(), ...headers }, body: new URLSearchParams(fields) });
 
 test("forms: check answers, email them through Resend, and send people back to the website", async () => {
-  assert.ok(validateForm({ form: "contact", message: "Hi", email: "a@b.co" }).values);
-  assert.match(validateForm({ form: "contact", message: "Hi", email: "nope" }).error, /email address/);
+  assert.ok(validateForm({ form: "contact", message: PGP, email: "a@b.co" }).values);
+  assert.match(validateForm({ form: "contact", message: PGP, email: "nope" }).error, /email address/);
+  assert.match(validateForm({ form: "contact", message: "Hi", email: "a@b.co" }).error, /not encrypted/, "contact messages must be encrypted");
+  assert.match(validateForm({ form: "contact", message: `${PGP}\r\nP.S. not encrypted`, email: "a@b.co" }).error, /not encrypted/, "nothing unencrypted may be added");
+  assert.match(validateForm({ form: "contact", message: `Hi\r\n${PGP}`, email: "a@b.co" }).error, /not encrypted/);
+  assert.ok(validateForm({ form: "feedback", where: "UKGovCamp", feedback: "Not encrypted" }).values, "the feedback form is not encrypted");
   assert.match(validateForm({ form: "feedback", where: "Narnia", feedback: "x" }).error, /choose where/);
   assert.match(validateForm({ form: "nope" }).error, /could not be found/);
 
@@ -74,12 +90,13 @@ test("forms: check answers, email them through Resend, and send people back to t
     return new Response("{}");
   };
   const env = { RESEND_API_KEY: "r", FORM_TO: "james@example.com", TURNSTILE_SITE_KEY: "site", TURNSTILE_SECRET_KEY: "secret" };
-  const ok = await handleForm(formReq({ form: "contact", message: "Hello <b>", email: "a@b.co", "cf-turnstile-response": "t" }), env, send);
+  const ok = await handleForm(formReq({ form: "contact", message: PGP, email: "a@b.co", "cf-turnstile-response": "t" }), env, send);
   assert.equal(ok.status, 303);
   assert.equal(ok.headers.get("Location"), "https://www.cattell.com/contact/thanks/");
   assert.equal(sent[0].url, "https://api.resend.com/emails");
   assert.equal(sent[0].body.reply_to, "a@b.co");
-  assert.match(sent[0].body.text, /Hello <b>/);
+  assert.ok(sent[0].body.text.startsWith(PGP), "the encrypted message is emailed as it is");
+  assert.match(sent[0].body.text, /From: a@b\.co/);
 
   const trap = await handleForm(formReq({ form: "contact", message: "spam", email: "a@b.co", website: "http://spam" }), env, send);
   assert.equal(trap.headers.get("Location"), "https://www.cattell.com/contact/thanks/");
@@ -102,7 +119,7 @@ test("forms: the human check is always required, and must come from the website'
     return new Response("{}");
   };
   const env = { RESEND_API_KEY: "r", FORM_TO: "j@example.com", TURNSTILE_SITE_KEY: "site", TURNSTILE_SECRET_KEY: "secret" };
-  const fields = { form: "contact", message: "Hi", email: "a@b.co" };
+  const fields = { form: "contact", message: PGP, email: "a@b.co" };
   assert.match(await (await handleForm(formReq(fields), env, send("www.cattell.com"))).text(), /complete the &quot;are you human&quot; check/);
   assert.equal((await handleForm(formReq({ ...fields, "cf-turnstile-response": "t" }), env, send("evil.example"))).status, 400, "token from another site");
   assert.equal((await handleForm(formReq({ ...fields, "cf-turnstile-response": "t" }), env, send("www.cattell.com"))).status, 303);

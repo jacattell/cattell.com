@@ -18,7 +18,7 @@ This website does not set cookies for visitors. Cloudflare, which hosts it, may 
 
 ## Contact and feedback forms
 
-When you send a form, what you write is emailed to me through [Resend](https://resend.com). It is not stored on this website. I keep emails only as long as I need them.
+When you send a form, what you write is emailed to me through [Resend](https://resend.com). On the contact form, your browser encrypts your message first, so only I can read it. Your email address is not encrypted. It is not stored on this website. I keep emails only as long as I need them.
 
 The forms may show Cloudflare's "Are you human?" check ([Turnstile](https://www.cloudflare.com/application-services/products/turnstile/)) to stop spam.
 

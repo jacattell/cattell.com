@@ -45,6 +45,7 @@ It started on Monday...
 | Home page | `content/_index.md` |
 | Work with me, accessibility, privacy | `content/delivery.md`, `content/accessibility.md`, `content/privacy.md` |
 | Contact and feedback forms | `content/contact/`, `content/feedback/`, `workers/public/src/forms.js` |
+| Contact form encryption | `assets/js/forms.js` encrypts each message in the browser with `assets/pgp/james-cattell.asc`, using OpenPGP.js (`assets/js/vendor/`, version pinned in `vendor/openpgp/`; update with `npm run vendor:openpgp`). The API refuses contact messages that are not encrypted. |
 | Week notes | `content/week-notes/` |
 | Unconference guide | `content/unconference/` |
 | Images | `static/assets/img/` |

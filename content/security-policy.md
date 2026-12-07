@@ -21,11 +21,11 @@ In your message:
 2. Say what the problem is, where it is, and the steps to see it.
 3. If you use the contact form, give an email address so I can reply.
 
-Do not put passwords, keys or other people's personal information in your message unless you encrypt it. If you need to send something private, ask me in your first message and we can agree a safer way.
+Do not put passwords, keys or other people's personal information in your message unless you encrypt it. The contact form encrypts messages for you. If you need to send something private, ask me in your first message and we can agree a safer way.
 
 ## Encrypting your message
 
-If you want to encrypt your message, email it to [james@cattell.com](mailto:james@cattell.com) using my [public PGP key](https://keys.openpgp.org/vks/v1/by-fingerprint/CF98255A33864726AC95781BED2110779F2BBB4A). The contact form does not support encryption.
+The [contact form](/contact/) encrypts every message with my [public PGP key](https://keys.openpgp.org/vks/v1/by-fingerprint/CF98255A33864726AC95781BED2110779F2BBB4A) before it is sent. You can also email [james@cattell.com](mailto:james@cattell.com), encrypted with the same key.
 
 Its fingerprint is `CF98 255A 3386 4726 AC95 781B ED21 1077 9F2B BB4A`. Check that the key you download has this fingerprint before you use it.
 

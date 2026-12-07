@@ -302,3 +302,4 @@ a.button:focus-visible { color: var(--focus-text); background: var(--focus); box
   body { font-size: 12pt; color: #000; background: #fff; }
   .prose a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; }
 }
+.form-problem { border-left: 0.3rem solid var(--error); padding: 0.5rem 1rem; margin: 0 0 1.5rem; }

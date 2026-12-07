@@ -4,7 +4,13 @@
   {{ .Content }}
 </div>
 {{- $name := .Params.form }}
-<form class="site-form" method="post" action="{{ site.Params.api }}/form">
+{{- $encrypt := eq $name "contact" }}
+{{- /* The contact form: assets/js/forms.js encrypts the message with James's public PGP key. */}}
+<form class="site-form" method="post" action="{{ site.Params.api }}/form"
+  {{- if $encrypt }}
+  {{- with resources.Get "js/vendor/openpgp.min.js" | fingerprint }} data-encrypt-script="{{ .RelPermalink }}" data-encrypt-integrity="{{ .Data.Integrity }}"{{ end }}
+  {{- with resources.Get "pgp/james-cattell.asc" | fingerprint }} data-encrypt-key="{{ .RelPermalink }}" data-encrypt-key-integrity="{{ .Data.Integrity }}"{{ end }}
+  {{- end }}>
   <input type="hidden" name="form" value="{{ $name }}">
   {{- if eq $name "contact" }}
   <div class="field">
@@ -40,6 +46,9 @@
     <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
   </div>
   {{ partial "human-check.html" . }}
+  {{- if $encrypt }}
+  <p class="form-problem" id="encrypt-problem" role="alert" hidden></p>
+  {{- end }}
   <button type="submit" class="button">{{ .Params.button | default "Send" }}</button>
 </form>
 {{ end }}

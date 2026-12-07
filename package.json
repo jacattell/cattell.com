@@ -10,6 +10,7 @@
     "build": "node scripts/build.mjs",
     "dev": "hugo server",
     "test": "node scripts/build.mjs && node --test \"test/*.test.js\"",
-    "admin:css": "node scripts/admin-css.mjs"
+    "admin:css": "node scripts/admin-css.mjs",
+    "vendor:openpgp": "node scripts/update-openpgp.mjs"
   }
 }

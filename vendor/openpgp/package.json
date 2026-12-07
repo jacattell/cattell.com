@@ -1,0 +1,9 @@
+{
+  "name": "cattell-openpgp-vendor",
+  "private": true,
+  "description": "Pins the OpenPGP.js version copied into assets/js/vendor/ so Dependabot can suggest updates. Run: npm run vendor:openpgp",
+  "license": "MIT",
+  "dependencies": {
+    "openpgp": "6.3.3"
+  }
+}
