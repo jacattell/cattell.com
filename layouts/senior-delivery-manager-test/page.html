@@ -1,4 +1,13 @@
 {{ define "main" }}
+{{- if .Params.lede }}
+{{- /* An ordinary page, such as /senior-delivery-manager-test/about/. */}}
+<article class="prose">
+  <p class="crumb"><a href="/senior-delivery-manager-test/">Senior delivery manager test</a></p>
+  <h1>{{ .Title }}</h1>
+  <p class="lede">{{ .Params.lede }}</p>
+  {{ .Content }}
+</article>
+{{- else }}
 {{- /* The result page. sdmtest.js works out the study order from the answers in the address. */}}
 <article class="prose sdm-result">
   <p class="crumb"><a href="/senior-delivery-manager-test/">Senior delivery manager test</a></p>
@@ -6,8 +15,11 @@
   <div class="sdm-plan" hidden></div>
   <p class="sdm-no-answers">You haven't taken the test, so there is no study plan yet. <a href="/senior-delivery-manager-test/">Take the test</a> (you need JavaScript to see your result), or follow the <a href="/senior-delivery-manager/">full curriculum</a>.</p>
 </article>
+{{- end }}
 {{ end }}
 {{ define "scripts" }}
+{{- if not .Params.lede }}
 {{- $js := resources.Get "js/sdmtest.js" | resources.ExecuteAsTemplate "js/sdmtest.js" hugo.Data.sdmtest | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- end }}
 {{ end }}
