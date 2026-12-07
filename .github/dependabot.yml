@@ -1,8 +1,10 @@
 # Asks Dependabot to open a pull request when something the tests use has a new version.
 #   github-actions  the actions in .github/workflows, which are pinned to an exact commit
 #                   and so would otherwise never be updated
-#   npm             the accessibility checker in test/a11y (never part of the website)
-# The website itself has no npm packages. Hugo's version is in .hugo-version.
+#   npm             the accessibility checker in test/a11y (never part of the website), and
+#                   OpenPGP.js in vendor/openpgp, which is copied into the website for the
+#                   contact form (after updating, run npm run vendor:openpgp; see that script)
+# The website itself has no other npm packages. Hugo's version is in .hugo-version.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -20,3 +22,8 @@ updates:
     groups:
       a11y:
         patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /vendor/openpgp
+    schedule:
+      interval: weekly

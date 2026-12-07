@@ -114,7 +114,7 @@ test("security: Markdown can't add HTML; videos are plain links", () => {
 test("forms post to the API address, with a spam trap, and nothing else", () => {
   for (const url of ["/contact/", "/feedback/"]) {
     const html = page(url);
-    assert.match(html, /<form class="site-form" method="post" action="https:\/\/api\.cattell\.com\/form">/);
+    assert.match(html, /<form class="site-form" method="post" action="https:\/\/api\.cattell\.com\/form"[ >]/);
     assert.match(html, /<div class="trap" aria-hidden="true">/);
     assert.match(html, /href="\/privacy\/"|not stored on this website/);
   }
@@ -234,4 +234,20 @@ test("security.txt points to the security policy and has not expired", () => {
   assert.match(txt, /^Policy: https:\/\/www\.cattell\.com\/security-policy\/$/m);
   const expires = new Date(/^Expires: (.+)$/m.exec(txt)[1]);
   assert.ok(expires > new Date(), "security.txt Expires date has passed: update it");
+});
+
+test("the contact form encrypts messages, and says so", () => {
+  const html = page("/contact/");
+  const form = /<form class="site-form"[^>]*>/.exec(html)[0];
+  assert.match(form, /data-encrypt-script="\/js\/vendor\/openpgp\.min\.[0-9a-f]+\.js"/);
+  assert.match(form, /data-encrypt-integrity="sha256-[A-Za-z0-9+/=]+"/);
+  assert.match(form, /data-encrypt-integrity="sha256-[A-Za-z0-9+/=]+"/);
+  const key = /data-encrypt-key="(\/pgp\/james-cattell\.[0-9a-f]+\.asc)"/.exec(form)?.[1];
+  assert.ok(key, "the key's address");
+  assert.match(form, /data-encrypt-key-integrity="sha256-[A-Za-z0-9+/=]+"/);
+  assert.equal(read(path.join(OUT, key)), read("assets/pgp/james-cattell.asc"), "the key is published unchanged");
+  assert.match(html, /role="alert"/);
+  assert.match(html, /encrypts your message/);
+  assert.doesNotMatch(html, /<script[^>]*src="[^"]*openpgp/, "the library loads only when someone starts writing");
+  assert.doesNotMatch(page("/feedback/"), /data-encrypt/, "only the contact form");
 });

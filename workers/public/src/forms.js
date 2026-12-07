@@ -19,7 +19,9 @@ export const FORMS = {
     page: "/contact/",
     thanks: "/contact/thanks/",
     fields: [
-      { name: "message", label: "How can I help?", required: true, max: 5000 },
+      // Encrypted in the browser with James's public PGP key (assets/js/forms.js), so this
+      // is an armoured PGP message. 5,000 characters of text encrypt to well under 40,000.
+      { name: "message", label: "How can I help?", required: true, max: 40000, pgp: true },
       { name: "email", label: "Email address", required: true, max: 254, email: true },
     ],
   },
@@ -36,6 +38,10 @@ export const FORMS = {
   },
 };
 
+// An ASCII-armoured PGP message, and nothing else.
+const PGP_MESSAGE = /^-----BEGIN PGP MESSAGE-----\r?\n(?:[^\r\n:]+: [^\r\n]*\r?\n)*\r?\n[A-Za-z0-9+/=\r\n]+?(?:\r?\n=[A-Za-z0-9+/]{4})?\r?\n-----END PGP MESSAGE-----$/;
+export const isPgpMessage = (value) => PGP_MESSAGE.test(value);
+
 const EMAIL = /^[^\s@<>()",;]+@[^\s@<>()",;]+\.[^\s@<>()",;]+$/;
 
 /** Checks a form's answers. Returns { form, values } or { error }. */
@@ -47,6 +53,7 @@ export function validateForm(data) {
     const value = String(data[f.name] ?? "").trim();
     if (f.required && !value) return { form, error: `Please fill in "${f.label}".` };
     if (value.length > f.max) return { form, error: `"${f.label}" can be up to ${f.max} characters.` };
+    if (f.pgp && value && !isPgpMessage(value)) return { form, error: "Your message was not encrypted, so it has not been sent. The form needs JavaScript to encrypt it. Please try again, or message me on Bluesky, Mastodon or LinkedIn instead." };
     if (f.email && value && !EMAIL.test(value)) return { form, error: "Please enter an email address, like name@example.com." };
     values[f.name] = value;
   }
