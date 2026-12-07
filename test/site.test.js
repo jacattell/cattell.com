@@ -165,6 +165,10 @@ test("old addresses redirect, including every old week note address and the old 
 test("hidden pages and thank-you pages are kept out of search engines and the sitemap", () => {
   for (const url of ["/contact/thanks/"]) assert.match(page(url), /<meta name="robots" content="noindex, nofollow">/, url);
   assert.doesNotMatch(page("/"), /<meta name="robots"/);
+  const robots = fs.readFileSync(path.join(OUT, "robots.txt"), "utf8");
+  assert.match(robots, /^User-agent: \*$/m);
+  assert.doesNotMatch(robots, /^Disallow: \/\s*$/m, "robots.txt does not block the whole site");
+  assert.match(robots, /^Sitemap: https:\/\/www\.cattell\.com\/sitemap\.xml$/m);
   const sitemap = read(path.join(OUT, "sitemap.xml"));
   assert.doesNotMatch(sitemap, /\/hidden\/|\/(contact|feedback)\/thanks\//);
   assert.match(sitemap, /https:\/\/www\.cattell\.com\/delivery\//);
