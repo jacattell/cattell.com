@@ -1,0 +1,7 @@
+# Search engines may crawl every page. Pages that should stay out of
+# search results have a "noindex" tag instead, which only works if the
+# page can be crawled.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.cattell.com/sitemap.xml

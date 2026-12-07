@@ -3,7 +3,6 @@ title: "How the curriculum is designed"
 date: "2026-12-07"
 description: "How the senior delivery manager refresher curriculum and test are designed, what they are based on, and their limits."
 lede: "The curriculum is built on the government's skills framework for delivery managers. It fills the gap between delivery manager and senior delivery manager, in 18 working days."
-noindex: true
 crumb:
   text: "Senior delivery manager refresher curriculum"
   url: "/senior-delivery-manager/"

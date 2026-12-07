@@ -2,7 +2,6 @@
 title: "How the senior delivery manager test works"
 description: "How the senior delivery manager knowledge test was designed, what the questions are based on, and how your study order is worked out."
 lede: "The test has 33 multiple-choice questions, 3 for each module of my senior delivery manager refresher curriculum. Your result lists the modules to study, starting with your lowest score."
-noindex: true
 ---
 
 ## Why I made it

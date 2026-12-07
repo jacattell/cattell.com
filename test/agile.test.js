@@ -26,11 +26,13 @@ test("agile: a start page, one page per question, in order, and a result page", 
   assert.match(page("/agile/result/"), /<h2 id="all-approaches">All the approaches<\/h2>/);
 });
 
-test("agile: question pages stay out of search results and the sitemap; the start page doesn't", () => {
+test("agile: question pages stay out of search results and the sitemap; the start and result pages don't", () => {
   for (const key of QUESTIONS) assert.match(page(`/agile/${key}/`), /<meta name="robots" content="noindex, nofollow">/);
+  assert.doesNotMatch(page("/agile/result/"), /<meta name="robots"/);
   const sitemap = fs.readFileSync(path.join(OUT, "sitemap.xml"), "utf8");
   assert.match(sitemap, /https:\/\/www\.cattell\.com\/agile\/</);
-  assert.doesNotMatch(sitemap, /\/agile\/(phase|result)\//);
+  assert.match(sitemap, /https:\/\/www\.cattell\.com\/agile\/result\/</);
+  assert.doesNotMatch(sitemap, /\/agile\/phase\//);
 });
 
 // A very small pretend browser: just enough for agile.js.

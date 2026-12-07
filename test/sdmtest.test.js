@@ -19,9 +19,12 @@ test("sdm test: one form with 33 questions, each with 'I do not know', sent to t
   assert.match(page("/senior-delivery-manager/"), /href="\/senior-delivery-manager-test\/"/, "the curriculum links to the test");
 });
 
-test("sdm test: pages stay out of search results and the sitemap", () => {
-  for (const url of ["/senior-delivery-manager-test/", "/senior-delivery-manager-test/result/"]) assert.match(page(url), /<meta name="robots" content="noindex, nofollow">/, url);
-  assert.doesNotMatch(fs.readFileSync(path.join(OUT, "sitemap.xml"), "utf8"), /senior-delivery-manager-test/);
+test("sdm test: pages can be found by search engines and are in the sitemap", () => {
+  const sitemap = fs.readFileSync(path.join(OUT, "sitemap.xml"), "utf8");
+  for (const url of ["/senior-delivery-manager/", "/senior-delivery-manager/about/", "/senior-delivery-manager-test/", "/senior-delivery-manager-test/about/", "/senior-delivery-manager-test/result/"]) {
+    assert.doesNotMatch(page(url), /<meta name="robots"/, url);
+    assert.match(sitemap, new RegExp(`https://www\\.cattell\\.com${url}<`), url);
+  }
 });
 
 function run(query) {
@@ -102,7 +105,6 @@ test("sdm test: the start page has a social media preview picture", () => {
 test("sdm test: the about page explains the test, has no test script, and the start page links to it", () => {
   const html = page("/senior-delivery-manager-test/about/");
   assert.match(html, /<h1>How the senior delivery manager test works<\/h1>/);
-  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
   assert.doesNotMatch(html, /\/js\/sdmtest\./, "no test script on the about page");
   assert.match(page("/senior-delivery-manager-test/"), /href="\/senior-delivery-manager-test\/about\/"/);
 });
