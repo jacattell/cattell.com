@@ -33,4 +33,55 @@
       }
     });
   }
+
+  // "Copy" button on each code block. Without JavaScript the code can still be selected and copied by hand.
+  const blocks = document.querySelectorAll("main pre");
+  if (blocks.length && navigator.clipboard) {
+    const svg = "http://www.w3.org/2000/svg";
+    const icon = () => {
+      const s = document.createElementNS(svg, "svg");
+      s.setAttribute("viewBox", "0 0 24 24");
+      s.setAttribute("width", "18");
+      s.setAttribute("height", "18");
+      s.setAttribute("aria-hidden", "true");
+      s.setAttribute("focusable", "false");
+      for (const [x, y] of [[8, 8], [3, 3]]) {
+        const r = document.createElementNS(svg, "rect");
+        for (const [k, v] of Object.entries({ x, y, width: 13, height: 13, rx: 1, fill: "none", stroke: "currentColor", "stroke-width": 2 })) r.setAttribute(k, v);
+        s.append(r);
+      }
+      return s;
+    };
+    blocks.forEach((pre, i) => {
+      const box = document.createElement("div");
+      box.className = "code-block";
+      pre.before(box);
+      box.append(pre);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-button";
+      const label = document.createElement("span");
+      label.textContent = "Copy";
+      button.append(icon(), label);
+      button.setAttribute("aria-label", blocks.length > 1 ? `Copy code ${i + 1}` : "Copy code");
+      const status = document.createElement("span");
+      status.className = "visually-hidden";
+      status.setAttribute("role", "status");
+      pre.before(button);
+      box.append(status);
+      let timer;
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(pre.textContent.trim());
+          label.textContent = "Copied";
+          status.textContent = "Code copied.";
+        } catch (e) {
+          label.textContent = "Copy";
+          status.textContent = "Could not copy. Select the code and copy it by hand.";
+        }
+        clearTimeout(timer);
+        timer = setTimeout(() => { label.textContent = "Copy"; status.textContent = ""; }, 3000);
+      });
+    });
+  }
 })();

@@ -197,6 +197,19 @@ main:focus { outline: none; }
 .pager-older .pager-label::before { content: "← "; }
 .pager-newer .pager-label::after { content: " →"; }
 
+/* "Copy" button on code blocks (added by theme.js) */
+.code-block { display: flex; flex-direction: column; margin: 0 0 1.25rem; }
+.code-block pre { margin: 0; }
+.copy-button {
+  align-self: flex-end;
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font: inherit; font-size: 1rem; font-weight: 700;
+  min-height: 2.75rem; padding: 0.4rem 0.7rem;
+  color: var(--text); background: var(--panel);
+  border: 0; border-bottom: 1px solid var(--line); border-radius: 0; cursor: pointer;
+}
+.copy-button:hover { background: var(--line); }
+
 .share { margin: 2.5rem 0 0; }
 .share-status { margin-top: 0.5rem; min-height: 1.55em; }
 
@@ -293,12 +306,12 @@ a.button:focus-visible { color: var(--focus-text); background: var(--focus); box
 /* ---------- motion, high contrast, print ---------- */
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
 @media (forced-colors: active) {
-  .button, .button-secondary, .theme-toggle { border-color: ButtonText; }
+  .button, .button-secondary, .theme-toggle, .copy-button { border-color: ButtonText; }
   .agile-panel { border: 2px solid CanvasText; }
   .site-header { border-bottom-color: CanvasText; }
 }
 @media print {
-  .site-header, .site-footer, .share, .pager, .skip-link, .theme-toggle, .sidebar { display: none !important; }
+  .site-header, .site-footer, .share, .pager, .skip-link, .theme-toggle, .sidebar, .copy-button { display: none !important; }
   body { font-size: 12pt; color: #000; background: #fff; }
   .prose a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; }
 }
