@@ -1,5 +1,6 @@
 ---
 title: "Choose an agile approach"
+date: "2026-11-30"
 description: "Answer 10 short questions to find an agile method or framework that fits your team, for delivery managers in UK government."
 lede: "Answer 10 short questions about your team and your work. You'll get a suggested agile method or framework, and the reasons for it."
 ---
