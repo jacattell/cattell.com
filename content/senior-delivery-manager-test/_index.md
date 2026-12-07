@@ -15,3 +15,5 @@ If you do not know an answer, choose "I do not know". Guessing makes your result
 Your answers stay in your browser. They are not sent to me or stored on this website. They appear in the page address, so you can bookmark your result.
 
 You need JavaScript to see your result.
+
+Find out [how the test works](/senior-delivery-manager-test/about/), and what it is based on.

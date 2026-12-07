@@ -98,3 +98,11 @@ test("sdm test: the start page has a social media preview picture", () => {
   assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
   assert.match(html, /<meta property="og:title" content="Senior delivery manager knowledge test">/);
 });
+
+test("sdm test: the about page explains the test, has no test script, and the start page links to it", () => {
+  const html = page("/senior-delivery-manager-test/about/");
+  assert.match(html, /<h1>How the senior delivery manager test works<\/h1>/);
+  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+  assert.doesNotMatch(html, /\/js\/sdmtest\./, "no test script on the about page");
+  assert.match(page("/senior-delivery-manager-test/"), /href="\/senior-delivery-manager-test\/about\/"/);
+});
