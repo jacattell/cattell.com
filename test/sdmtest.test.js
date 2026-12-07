@@ -96,5 +96,5 @@ test("sdm test: the start page has a social media preview picture", () => {
   assert.ok(fs.existsSync(path.join(OUT, url)), url);
   assert.match(html, /<meta property="og:image:alt" content="[^"]+">/);
   assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
-  assert.match(html, /<meta property="og:title" content="Senior delivery manager test">/);
+  assert.match(html, /<meta property="og:title" content="Senior delivery manager knowledge test">/);
 });
