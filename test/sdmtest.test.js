@@ -88,3 +88,13 @@ test("sdm test: every module links to a real heading in the curriculum", () => {
   const r = run("?s1=x");
   for (const href of r.hrefs.filter((h) => h.startsWith("/senior-delivery-manager/#"))) assert.match(curriculum, new RegExp(`id="${href.split("#")[1]}"`), href);
 });
+
+test("sdm test: the start page has a social media preview picture", () => {
+  const html = page("/senior-delivery-manager-test/");
+  const url = /<meta property="og:image" content="https:\/\/www\.cattell\.com(\/assets\/img\/[^"]+\.jpg)">/.exec(html)?.[1];
+  assert.ok(url, "og:image is a full address on this site");
+  assert.ok(fs.existsSync(path.join(OUT, url)), url);
+  assert.match(html, /<meta property="og:image:alt" content="[^"]+">/);
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
+  assert.match(html, /<meta property="og:title" content="Senior delivery manager test">/);
+});
