@@ -13,7 +13,7 @@ const headers = read(path.join(OUT, "_headers"));
 const csp = /Content-Security-Policy: (.+)/.exec(headers)[1];
 
 test("the site has its main pages", () => {
-  for (const url of ["/", "/delivery/", "/week-notes/", "/week-notes/2026/46/", "/week-notes/2026/", "/unconference/", "/unconference/basics/", "/agile/", "/agile/phase/", "/agile/result/", "/contact/", "/contact/thanks/", "/feedback/", "/feedback/thanks/", "/accessibility/", "/privacy/", "/security-policy/", "/hidden/bitwarden-desktop-upgrade/", "/404.html"]) {
+  for (const url of ["/", "/delivery/", "/week-notes/", "/week-notes/2026/46/", "/week-notes/2026/", "/unconference/", "/unconference/basics/", "/agile/", "/agile/phase/", "/agile/result/", "/contact/", "/contact/thanks/", "/feedback/", "/feedback/thanks/", "/accessibility/", "/privacy/", "/security-policy/", "/404.html"]) {
     assert.ok(fs.existsSync(path.join(OUT, url, url.endsWith(".html") ? "" : "index.html")), url);
   }
   assert.ok(pages.length > 90, `${pages.length} pages`);
@@ -162,7 +162,7 @@ test("old addresses redirect, including every old week note address and the old 
 });
 
 test("hidden pages and thank-you pages are kept out of search engines and the sitemap", () => {
-  for (const url of ["/hidden/bitwarden-desktop-upgrade/", "/contact/thanks/"]) assert.match(page(url), /<meta name="robots" content="noindex, nofollow">/, url);
+  for (const url of ["/contact/thanks/"]) assert.match(page(url), /<meta name="robots" content="noindex, nofollow">/, url);
   assert.doesNotMatch(page("/"), /<meta name="robots"/);
   const sitemap = read(path.join(OUT, "sitemap.xml"));
   assert.doesNotMatch(sitemap, /\/hidden\/|\/(contact|feedback)\/thanks\//);
@@ -211,9 +211,9 @@ test("Cloudflare Pages builds into public/, with no access to private data", () 
   assert.ok(!fs.existsSync("functions"), "no Pages Functions");
 });
 
-test("there is no Hidden pages page, but the pages in that folder still work", () => {
-  assert.ok(!fs.existsSync(path.join(OUT, "hidden", "index.html")));
-  assert.match(page("/hidden/bitwarden-desktop-upgrade/"), /<h1>Bitwarden desktop upgrade<\/h1>/);
+test("the hidden pages are gone, and their old addresses go to the home page", () => {
+  assert.ok(!fs.existsSync(path.join(OUT, "hidden")));
+  assert.match(read(path.join(OUT, "_redirects")), /^\/how-to\/bitwarden-desktop-upgrade \/ 301$/m);
   assert.match(read(path.join(OUT, "_redirects")), /^\/how-to \/ 301$/m);
   assert.match(read(path.join(OUT, "_redirects")), /^\/hidden\/ \/ 301$/m, "the old Hidden pages address goes to the home page");
 });
@@ -225,7 +225,6 @@ test("the /sitemap/ page lists every page in sitemap.xml, and is linked from eve
   const urls = [...sitemap.matchAll(/<loc>https:\/\/www\.cattell\.com([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.ok(urls.length > 50, `${urls.length} addresses in sitemap.xml`);
   for (const url of urls) if (url !== "/sitemap/") assert.ok(links.has(url), `/sitemap/ links to ${url}`);
-  assert.ok(!links.has("/hidden/bitwarden-desktop-upgrade/"), "leaves out hidden pages");
   assert.match(page("/"), /<a href="\/sitemap\/">Sitemap<\/a>/);
 });
 
