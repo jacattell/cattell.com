@@ -67,7 +67,11 @@ These steps use GnuPG (`gpg`), which works on Linux, Mac and Windows.
 
 Some email programs can encrypt for you. Thunderbird has this built in: import the key file in its OpenPGP Key Manager, then turn on encryption when you write to me.
 
-### Check something I have signed
+### Check a signed email from me
+
+I sign some of my emails with OpenPGP. If you receive a signed email from me, you can use my public key to check the signature.
+
+### Check a file I have signed
 
 If I send you a file with a signature file (ending `.sig` or `.asc`), run this to check it came from me:
 
