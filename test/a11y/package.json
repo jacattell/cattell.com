@@ -5,6 +5,6 @@
   "description": "Checks the built website with axe in a real browser. Used only by GitHub Actions; never part of the website.",
   "dependencies": {
     "@axe-core/playwright": "4.14.1",
-    "playwright": "1.65.1"
+    "playwright": "1.65.2"
   }
 }
