@@ -303,3 +303,13 @@ a.button:focus-visible { color: var(--focus-text); background: var(--focus); box
   .prose a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; }
 }
 .form-problem { border-left: 0.3rem solid var(--error); padding: 0.5rem 1rem; margin: 0 0 1.5rem; }
+/* Senior delivery manager test (/senior-delivery-manager-test/) */
+.sdm-test h2 { margin-top: 2.5rem; }
+.sdm-question { font-weight: 700; margin-bottom: 0.75rem; }
+.sdm-order { padding-left: 1.5rem; }
+.sdm-module { border-top: 1px solid var(--line); margin-bottom: 1.5rem; }
+.sdm-module h3 { margin-top: 1.25rem; }
+.sdm-review-title { margin-bottom: 0.5rem; font-weight: 700; }
+.sdm-module li { margin-bottom: 1rem; }
+.sdm-q { display: block; font-weight: 700; }
+.sdm-a { display: block; }

@@ -1,0 +1,272 @@
+# "Senior delivery manager test" (/senior-delivery-manager-test/).
+# One module for each module of the curriculum at /senior-delivery-manager/.
+# Each module has 3 questions. Each question has 4 answers; "answer" is the right one.
+# Every question also gets an "I do not know" answer (value "x"), added by the layout.
+#
+# weight: how much the senior level asks for. It only breaks ties when two modules
+# have the same score. 3 = Expert at senior level (or the Service Standard),
+# 2 = Practitioner, 1 = no change in level, or not a framework skill.
+modules:
+  - key: standard
+    name: GOV.UK Service Standard
+    level: Not a framework skill, but often asked about at interview
+    weight: 3
+    days: 2
+    anchor: module-1-govuk-service-standard-days-1-to-2
+    start: { text: "The Service Standard", url: "https://www.gov.uk/service-manual/service-standard" }
+    questions:
+      - key: s1
+        title: How many points are in the GOV.UK Service Standard?
+        options: [{ value: a, text: "10" }, { value: b, text: "12" }, { value: c, text: "14" }, { value: d, text: "18" }]
+        answer: c
+        why: The Service Standard has 14 points.
+      - key: s2
+        title: At which phases does a service usually have a service assessment?
+        options: [{ value: a, text: "Discovery, alpha and beta" }, { value: b, text: "Alpha, beta and live" }, { value: c, text: "Live only" }, { value: d, text: "Discovery and live" }]
+        answer: b
+        why: Services are usually assessed at the end of alpha, and before moving into public beta and live. Discovery is not usually assessed.
+      - key: s3
+        title: What does point 1 of the Service Standard ask a team to do?
+        options: [{ value: a, text: "Use open source software" }, { value: b, text: "Make the service accessible to everyone" }, { value: c, text: "Choose the right tools and technology" }, { value: d, text: "Understand users and their needs" }]
+        answer: d
+        why: Point 1 is "Understand users and their needs". Everything else depends on it.
+
+  - key: agile
+    name: Agile and Lean practices
+    level: Practitioner to Expert
+    weight: 3
+    days: 2
+    anchor: module-2-agile-and-lean-practices-days-3-to-4
+    start: { text: "The Scrum Guide", url: "https://www.scrum.org/resources/scrum-guide" }
+    questions:
+      - key: a1
+        title: In the Scrum Guide, who is accountable for getting the most value from the product?
+        options: [{ value: a, text: "The Product Owner" }, { value: b, text: "The Scrum Master" }, { value: c, text: "The delivery manager" }, { value: d, text: "The developers" }]
+        answer: a
+        why: The Scrum Guide makes the Product Owner accountable for maximising the value of the product.
+      - key: a2
+        title: Why does a Kanban team set work in progress (WIP) limits?
+        options: [{ value: a, text: "To make each person busier" }, { value: b, text: "To finish work faster and show where work gets stuck" }, { value: c, text: "To set a deadline for each item" }, { value: d, text: "To stop new work being added to the backlog" }]
+        answer: b
+        why: Less work in progress means shorter cycle times. When a limit is reached, it shows you where the bottleneck is.
+      - key: a3
+        title: In the Cynefin framework, how should you act on a complex problem?
+        options: [{ value: a, text: "Follow best practice" }, { value: b, text: "Ask an expert to analyse it, then act" }, { value: c, text: "Run small, safe experiments, see what happens, then respond" }, { value: d, text: "Act at once to bring back order" }]
+        answer: c
+        why: For complex problems, Cynefin says "probe, sense, respond". Cause and effect only become clear afterwards.
+
+  - key: planning
+    name: Planning
+    level: Practitioner to Expert
+    weight: 3
+    days: 2
+    anchor: module-3-planning-days-5-to-6
+    start: { text: "Focused Objective forecasting tools", url: "https://www.focusedobjective.com/" }
+    questions:
+      - key: p1
+        title: A team has 20 items in progress. It finishes 5 items a week. What is the average time to finish an item?
+        options: [{ value: a, text: "1 week" }, { value: b, text: "2 weeks" }, { value: c, text: "5 weeks" }, { value: d, text: "4 weeks" }]
+        answer: d
+        why: "Little's Law: average cycle time = work in progress ÷ throughput. 20 ÷ 5 = 4 weeks."
+      - key: p2
+        title: What does a Monte Carlo forecast use?
+        options: [{ value: a, text: "The team's past throughput, run thousands of times, to give a range of dates with a likelihood for each" }, { value: b, text: "Story point estimates for every item, added up" }, { value: c, text: "The date the senior responsible owner asked for" }, { value: d, text: "One best guess from the most experienced person" }]
+        answer: a
+        why: It uses real data about how much the team finishes, and gives likelihoods, such as "85% likely by 12 March".
+      - key: p3
+        title: A senior leader asks when the work will be done. What is the best answer?
+        options: [{ value: a, text: "One exact date, so they have certainty" }, { value: b, text: "\"When it is done\"" }, { value: c, text: "A date range with how likely each date is, and what could change it" }, { value: d, text: "The latest possible date, to be safe" }]
+        answer: c
+        why: A range with a likelihood is honest about uncertainty, and lets leaders decide how much risk to take.
+
+  - key: momentum
+    name: Maintaining delivery momentum
+    level: Practitioner to Expert
+    weight: 3
+    days: 2
+    anchor: module-4-maintaining-delivery-momentum-days-7-to-8
+    start: { text: "In Praise of Swarming, by Dan North", url: "https://dannorth.net/2018/01/26/in-praise-of-swarming/" }
+    questions:
+      - key: d1
+        title: Under the Theory of Constraints, what happens if you speed up a step that is not the bottleneck?
+        options: [{ value: a, text: "The whole team delivers more" }, { value: b, text: "The whole team delivers no more, and work may pile up before the bottleneck" }, { value: c, text: "The bottleneck moves to that step" }, { value: d, text: "Cycle time always goes down" }]
+        answer: b
+        why: The whole system can only go as fast as its slowest step. Improve the bottleneck first.
+      - key: d2
+        title: What does RAID stand for in a RAID log?
+        options: [{ value: a, text: "Requirements, actions, issues, decisions" }, { value: b, text: "Risks, actions, ideas, deadlines" }, { value: c, text: "Resources, assumptions, issues, deliverables" }, { value: d, text: "Risks, assumptions, issues, dependencies" }]
+        answer: d
+        why: "RAID = risks, assumptions, issues and dependencies. Some teams use \"D\" for decisions too."
+      - key: d3
+        title: On a cumulative flow diagram, one band keeps getting wider. What does that show?
+        options: [{ value: a, text: "Work is building up at that stage" }, { value: b, text: "The team is going faster" }, { value: c, text: "Items are being removed from the backlog" }, { value: d, text: "The work at that stage is going well" }]
+        answer: a
+        why: A widening band means more work is going into that stage than coming out. It is a sign of a bottleneck.
+
+  - key: communicating
+    name: Communicating between the technical and non-technical
+    level: Practitioner to Expert
+    weight: 3
+    days: 2
+    anchor: module-5-communicating-between-the-technical-and-non-technical-days-9-to-10
+    start: { text: "Liberating Structures", url: "https://www.liberatingstructures.com/ls-menu/" }
+    questions:
+      - key: c1
+        title: What should come first in a written update for senior leaders?
+        options: [{ value: a, text: "A full history of the project" }, { value: b, text: "The main message, and any decision you need from them" }, { value: c, text: "A list of everything the team did" }, { value: d, text: "The technical detail, so they trust you" }]
+        answer: b
+        why: Put the main point first ("bottom line up front"). Busy readers may not read further.
+      - key: c2
+        title: What is the "1-2-4-All" method from Liberating Structures for?
+        options: [{ value: a, text: "Voting on 4 options" }, { value: b, text: "Splitting a team into 4 groups" }, { value: c, text: "Getting ideas from everyone: alone, then in pairs, then in fours, then the whole group" }, { value: d, text: "Ranking work in order of value" }]
+        answer: c
+        why: It stops the loudest people taking over, because everyone thinks alone first.
+      - key: c3
+        title: In "Crucial Conversations", what should you do first when a hard conversation gets heated?
+        options: [{ value: a, text: "Make it safe again, for example by restating what you both want" }, { value: b, text: "Prove your facts are right" }, { value: c, text: "End the meeting" }, { value: d, text: "Ask a manager to decide" }]
+        answer: a
+        why: People stop listening when they feel unsafe. Restore a shared purpose and respect, then go back to the content.
+
+  - key: team
+    name: Team dynamics and collaboration
+    level: Working to Practitioner
+    weight: 2
+    days: 2
+    anchor: module-6-team-dynamics-and-collaboration-days-11-to-12
+    start: { text: "Squad Health Check model", url: "https://engineering.atspotify.com/2014/09/16/squad-health-check-model/" }
+    questions:
+      - key: t1
+        title: What is psychological safety in a team?
+        options: [{ value: a, text: "Nobody ever disagrees" }, { value: b, text: "People feel safe to speak up, ask questions and admit mistakes" }, { value: c, text: "Nobody can lose their job" }, { value: d, text: "The team avoids risky work" }]
+        answer: b
+        why: Amy Edmondson defines it as a shared belief that the team is safe for taking interpersonal risks.
+      - key: t2
+        title: In "The Five Dysfunctions of a Team", which dysfunction is at the base of the others?
+        options: [{ value: a, text: "Fear of conflict" }, { value: b, text: "Lack of commitment" }, { value: c, text: "Inattention to results" }, { value: d, text: "Absence of trust" }]
+        answer: d
+        why: Lencioni puts absence of trust at the base. Without trust, people avoid conflict, which leads to the other dysfunctions.
+      - key: t3
+        title: What does GROW stand for in the GROW coaching model?
+        options: [{ value: a, text: "Goal, reality, options, will (or way forward)" }, { value: b, text: "Growth, results, outcomes, work" }, { value: c, text: "Goal, review, objectives, wins" }, { value: d, text: "Guide, reflect, observe, write" }]
+        answer: a
+        why: "GROW: goal, reality, options, will. You ask questions; the person finds their own answer."
+
+  - key: lifecycle
+    name: Life cycle management
+    level: Working to Practitioner
+    weight: 2
+    days: 1
+    anchor: module-7-life-cycle-management-day-13
+    start: { text: "How the discovery phase works", url: "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works" }
+    questions:
+      - key: l1
+        title: What is the order of the phases in the GOV.UK Service Manual?
+        options: [{ value: a, text: "Alpha, discovery, beta, live" }, { value: b, text: "Discovery, beta, alpha, live" }, { value: c, text: "Discovery, alpha, beta, live, then retirement" }, { value: d, text: "Discovery, design, build, test" }]
+        answer: c
+        why: Discovery, alpha, beta and live. A service may also be retired at the end.
+      - key: l2
+        title: What is the main aim of a discovery?
+        options: [{ value: a, text: "Build a first version of the service" }, { value: b, text: "Understand the problem and users' needs before deciding what to build" }, { value: c, text: "Choose the technology" }, { value: d, text: "Write the business case for the build" }]
+        answer: b
+        why: Discovery is about the problem, not the solution. You should not commit to a build yet.
+      - key: l3
+        title: At the end of a discovery, the evidence shows the problem is not worth solving. What should you do?
+        options: [{ value: a, text: "Move to alpha anyway, because the money is agreed" }, { value: b, text: "Do a longer discovery until the evidence changes" }, { value: c, text: "Keep it quiet" }, { value: d, text: "Recommend stopping, and share what you learned" }]
+        answer: d
+        why: Stopping is a good outcome. It saves money. Share the evidence so others do not repeat the work.
+
+  - key: financial
+    name: Financial management
+    level: Working to Practitioner
+    weight: 2
+    days: 1
+    anchor: module-8-financial-management-day-14
+    start: { text: "The Green Book (HM Treasury)", url: "https://www.gov.uk/government/publications/the-green-book-appraisal-and-evaluation-in-central-government" }
+    questions:
+      - key: f1
+        title: Which of these is not one of the 5 cases in the HM Treasury Green Book business case model?
+        options: [{ value: a, text: "Economic" }, { value: b, text: "Commercial" }, { value: c, text: "Technical" }, { value: d, text: "Management" }]
+        answer: c
+        why: "The 5 cases are: strategic, economic, commercial, financial and management."
+      - key: f2
+        title: A team has 6 people at £500 a day. A sprint is 10 working days. What does one sprint cost?
+        options: [{ value: a, text: "£3,000" }, { value: b, text: "£30,000" }, { value: c, text: "£5,000" }, { value: d, text: "£60,000" }]
+        answer: b
+        why: "6 × £500 × 10 = £30,000."
+      - key: f3
+        title: Half the budget is spent, but less than half the work is done. What should you do first?
+        options: [{ value: a, text: "Tell the budget holder now, with options such as cutting scope or asking for more money" }, { value: b, text: "Wait until the end of the quarter to see if it improves" }, { value: c, text: "Ask the team to work longer hours" }, { value: d, text: "Move money from another project" }]
+        answer: a
+        why: Raise it early, with options. Late surprises damage trust and leave fewer choices.
+
+  - key: commercial
+    name: Commercial management
+    level: Working to Practitioner
+    weight: 2
+    days: 1
+    anchor: module-9-commercial-management-day-15
+    start: { text: "Digital Outcomes and Specialists 7", url: "https://www.gca.gov.uk/news/new-digital-outcomes-and-specialists-7-framework-now-live" }
+    questions:
+      - key: k1
+        title: A department wants a supplier team to build a new digital service. Which framework fits best?
+        options: [{ value: a, text: "G-Cloud" }, { value: b, text: "Digital Outcomes and Specialists (Lot 1: Digital Outcomes)" }, { value: c, text: "A framework for office supplies" }, { value: d, text: "No framework: a direct award to any supplier" }]
+        answer: b
+        why: G-Cloud is for cloud hosting, software and support. Digital Outcomes and Specialists 7 (live since April 2026) has a Digital Outcomes lot for teams that build services.
+      - key: k2
+        title: What should a statement of work include?
+        options: [{ value: a, text: "Only the day rates" }, { value: b, text: "The names of the people in the supplier team" }, { value: c, text: "The outcomes, deliverables, timescales and how the work will be accepted" }, { value: d, text: "The supplier's company history" }]
+        answer: c
+        why: It says what will be delivered, by when, and how you will decide it is done.
+      - key: k3
+        title: In negotiation, what does BATNA mean?
+        options: [{ value: a, text: "Best alternative to a negotiated agreement" }, { value: b, text: "Basic agreement terms and negotiation approach" }, { value: c, text: "Budget agreed to negotiate at" }, { value: d, text: "Best and total net amount" }]
+        answer: a
+        why: Your BATNA is what you will do if you cannot agree. Knowing it tells you when to walk away.
+
+  - key: process
+    name: Making a process work
+    level: Expert (no change)
+    weight: 1
+    days: 1
+    anchor: module-10-making-a-process-work-day-16
+    start: { text: "Healthy governance for digital services", url: "https://blog.weareconvivio.com/healthy-governance-for-digital-services-1-the-mission-d6cf97d1a80c" }
+    questions:
+      - key: r1
+        title: What is the best evidence of progress for a governance board?
+        options: [{ value: a, text: "A long written report every month" }, { value: b, text: "A red, amber or green status chosen by the delivery manager" }, { value: c, text: "The number of hours the team worked" }, { value: d, text: "Seeing working software, for example at a show and tell, with a few clear measures" }]
+        answer: d
+        why: Good governance looks at the real thing. Working software is harder to misread than a status colour.
+      - key: r2
+        title: A team needs 5 sign-offs before each release. What should you do first?
+        options: [{ value: a, text: "Remove all 5 sign-offs at once" }, { value: b, text: "Map the process and find out why each step exists" }, { value: c, text: "Add a sixth sign-off to check the other 5" }, { value: d, text: "Release less often so there are fewer sign-offs" }]
+        answer: b
+        why: Each step was added for a reason. Understand the risk it manages, then remove or replace steps that no longer help.
+      - key: r3
+        title: What is the GOV.UK Technology Code of Practice for?
+        options: [{ value: a, text: "Rules for how civil servants use their laptops" }, { value: b, text: "A list of approved suppliers" }, { value: c, text: "Criteria for designing, building and buying technology, used in spend control checks" }, { value: d, text: "A coding style guide" }]
+        answer: c
+        why: It sets out how government should design, build and buy technology. Spend controls check projects against it.
+
+  - key: leadership
+    name: Leadership, change and community
+    level: Not a framework skill
+    weight: 1
+    days: 2
+    anchor: module-11-leadership-change-and-community-days-16-to-17
+    start: { text: "Emily Webber's post on agile delivery managers", url: "https://emilywebber.co.uk/what-is-an-agile-delivery-manager" }
+    questions:
+      - key: e1
+        title: In "Turn the Ship Around!", what is the "leader-leader" model?
+        options: [{ value: a, text: "Giving control to the people closest to the work, and helping them build the skill and knowledge to decide well" }, { value: b, text: "Having 2 leaders for every team" }, { value: c, text: "Leaders give orders and check them carefully" }, { value: d, text: "Leaders take turns each week" }]
+        answer: a
+        why: Marquet moves decisions to where the information is, instead of leaders giving orders.
+      - key: e2
+        title: What is the first step in John Kotter's 8-step model for leading change?
+        options: [{ value: a, text: "Celebrate quick wins" }, { value: b, text: "Write a detailed plan" }, { value: c, text: "Create a sense of urgency" }, { value: d, text: "Train everyone" }]
+        answer: c
+        why: Kotter starts with urgency. Without it, people do not see why they should change.
+      - key: e3
+        title: What is a community of practice?
+        options: [{ value: a, text: "A formal team with one manager" }, { value: b, text: "People who share a profession or interest, and learn from each other across teams" }, { value: c, text: "A training course" }, { value: d, text: "A group that approves standards" }]
+        answer: b
+        why: Emily Webber describes communities of practice as groups that share knowledge and support each other across organisational boundaries.
