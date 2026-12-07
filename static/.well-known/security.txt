@@ -1,5 +1,6 @@
 # How to report a security problem with cattell.com.
 # Full policy: https://www.cattell.com/security-policy/
+Contact: mailto:james@cattell.com
 Contact: https://www.cattell.com/contact/
 Encryption: https://keys.openpgp.org/vks/v1/by-fingerprint/CF98255A33864726AC95781BED2110779F2BBB4A
 Expires: 2027-12-07T00:00:00.000Z

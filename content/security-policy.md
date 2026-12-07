@@ -10,16 +10,22 @@ I'm James Arthur Cattell. I run this website for myself. There is no company or 
 
 ## How to report a problem
 
-1. Use the [contact form](/contact/).
-2. Start your message with the word "Security".
-3. Say what the problem is, where it is, and the steps to see it.
-4. Give an email address so I can reply.
+You can use either of these. Both are fine.
 
-Do not put passwords, keys or other people's personal information in your message. If you need to send something private, ask me in your first message and we can agree a safer way.
+- Email [james@cattell.com](mailto:james@cattell.com).
+- Use the [contact form](/contact/).
+
+In your message:
+
+1. Start with the word "Security".
+2. Say what the problem is, where it is, and the steps to see it.
+3. If you use the contact form, give an email address so I can reply.
+
+Do not put passwords, keys or other people's personal information in your message unless you encrypt it. If you need to send something private, ask me in your first message and we can agree a safer way.
 
 ## Encrypting your message
 
-If you want to encrypt your message, use my [public PGP key](https://keys.openpgp.org/vks/v1/by-fingerprint/CF98255A33864726AC95781BED2110779F2BBB4A).
+If you want to encrypt your message, email it to [james@cattell.com](mailto:james@cattell.com) using my [public PGP key](https://keys.openpgp.org/vks/v1/by-fingerprint/CF98255A33864726AC95781BED2110779F2BBB4A). The contact form does not support encryption.
 
 Its fingerprint is `CF98 255A 3386 4726 AC95 781B ED21 1077 9F2B BB4A`. Check that the key you download has this fingerprint before you use it.
 
@@ -47,9 +53,17 @@ Its fingerprint is `CF98 255A 3386 4726 AC95 781B ED21 1077 9F2B BB4A`. Check th
 - Do not send large numbers of requests.
 - Do not try to get past the sign-in for admin.cattell.com by guessing passwords or tricking people.
 - Stop and tell me as soon as you find a problem.
-- Give me a reasonable time to fix the problem before you tell anyone else about it. 90 days is normal.
+- Give me a reasonable time to fix the problem before you tell anyone else about it (see below).
 
-If you follow these rules in good faith, I will not take legal action against you or report you to the police.
+## When you can tell other people
+
+90 days from your report is the normal starting point. We can agree to an earlier or later date, depending on how serious the problem is, how hard it is to fix, and whether people are already using it to attack the site.
+
+## Permission to test
+
+If you follow these rules in good faith, you have my permission to test the systems listed under "What this policy covers". I will not take legal action against you or report you to the police.
+
+This permission only covers systems I control. I cannot give you permission to test systems run by anyone else, such as Cloudflare, Google, GitHub or Resend. My promise not to take legal action does not bind anyone else, and does not stop the police or other authorities acting on their own.
 
 ## What happens next
 
