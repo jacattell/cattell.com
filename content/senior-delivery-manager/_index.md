@@ -12,6 +12,8 @@ You can use it too. Change the dates to suit you.
 
 Not sure where to start? [Take the senior delivery manager test](/senior-delivery-manager-test/). It gives you a study order, starting with your weakest skills.
 
+Find out [how this curriculum is designed](/senior-delivery-manager/about/), and what it is based on.
+
 ## How to use this curriculum
 
 Each day is 7 hours. Each day follows the 70/20/10 model: most learning comes from doing, some from other people, and a little from reading and courses.

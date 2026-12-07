@@ -1,0 +1,8 @@
+{{- /* The curriculum (/senior-delivery-manager/). Like an ordinary page: it does not list its child pages, such as /senior-delivery-manager/about/. */}}
+{{ define "main" }}
+<article class="prose">
+  <h1>{{ .Title }}</h1>
+  {{- with .Params.lede }}<p class="lede">{{ . }}</p>{{ end }}
+  {{ .Content }}
+</article>
+{{ end }}
