@@ -1,0 +1,77 @@
+{{- /*
+  Makes the picture shown when a page is shared on social media: 1200 × 630 pixels,
+  with the page's section, title and description. Hugo draws it while it builds
+  the site, so every new page gets one without anyone making it by hand.
+
+  Returns a dict with "url" (full address) and "alt", or nothing.
+  A page's own "image" in front matter wins. Hidden and noindex pages get none.
+
+  Text is wrapped here, not by Hugo, so we know how many lines each part takes.
+  data/fontwidths.json has the width of each letter in Inter (as a share of the
+  font size). The font files and licence are in assets/social/.
+*/}}
+{{- $result := dict }}
+{{- if .Params.image }}
+  {{- $result = dict "url" (.Params.image | absURL) "alt" .Params.imagealt }}
+{{- else if not (or .Params.noindex (hasPrefix .RelPermalink "/hidden/")) }}
+  {{- $bold := resources.Get "social/Inter-Bold.ttf" }}
+  {{- $regular := resources.Get "social/Inter-Regular.ttf" }}
+  {{- $left := 64 }}
+  {{- $width := 1072 }}
+
+  {{- $title := cond .IsHome site.Title .Title }}
+  {{- $label := "" }}
+  {{- if .IsHome }}{{ $label = "Personal website" }}
+  {{- else if and .FirstSection (ne .FirstSection .) (not .FirstSection.IsHome) }}{{ $label = .FirstSection.Title }}
+  {{- end }}
+  {{- $description := .Description | default .Params.summary | default site.Params.description | plainify | htmlUnescape }}
+
+  {{- /* The biggest title size that fits in its lines. */}}
+  {{- $size := 72 }}
+  {{- $titleLines := partial "social-wrap.html" (dict "text" $title "font" "bold" "size" 72 "width" $width "lines" 2) }}
+  {{- if $titleLines.cut }}
+    {{- $size = 60 }}
+    {{- $titleLines = partial "social-wrap.html" (dict "text" $title "font" "bold" "size" 60 "width" $width "lines" 3) }}
+  {{- end }}
+  {{- if $titleLines.cut }}
+    {{- $size = 52 }}
+    {{- $titleLines = partial "social-wrap.html" (dict "text" $title "font" "bold" "size" 52 "width" $width "lines" 4) }}
+  {{- end }}
+
+  {{- $filters := slice (images.Text "cattell.com" (dict "font" $bold "size" 40 "color" "#ffffff" "x" $left "y" 24)) }}
+  {{- $y := 196 }}
+  {{- with $label }}
+    {{- $filters = $filters | append (images.Text . (dict "font" $regular "size" 30 "color" "#45494a" "x" $left "y" 128)) }}
+  {{- else }}
+    {{- $y = 150 }}
+  {{- end }}
+  {{- range $titleLines.lines }}
+    {{- $filters = $filters | append (images.Text . (dict "font" $bold "size" $size "color" "#0b0c0c" "x" $left "y" $y)) }}
+    {{- $y = add $y (math.Round (mul $size 1.18)) }}
+  {{- end }}
+
+  {{- /* The description fills the space left, up to 3 lines. */}}
+  {{- $y = add $y 24 }}
+  {{- $room := math.Floor (div (sub 520 $y) 48) | int }}
+  {{- if gt $room 3 }}{{ $room = 3 }}{{ end }}
+  {{- if gt $room 0 }}
+    {{- $descLines := partial "social-wrap.html" (dict "text" $description "font" "regular" "size" 34 "width" $width "lines" $room) }}
+    {{- range $descLines.lines }}
+      {{- $filters = $filters | append (images.Text . (dict "font" $regular "size" 34 "color" "#45494a" "x" $left "y" $y)) }}
+      {{- $y = add $y 48 }}
+    {{- end }}
+  {{- end }}
+
+  {{- /* The page's address, at the bottom. */}}
+  {{- $address := printf "cattell.com%s" (strings.TrimSuffix "/" .RelPermalink) }}
+  {{- if not .IsHome }}
+    {{- range (partial "social-wrap.html" (dict "text" $address "font" "bold" "size" 30 "width" $width "lines" 1)).lines }}
+      {{- $filters = $filters | append (images.Text . (dict "font" $bold "size" 30 "color" "#00524f" "x" $left "y" 548)) }}
+    {{- end }}
+  {{- end }}
+
+  {{- $img := resources.Get "social/base.png" | images.Filter $filters }}
+  {{- $alt := printf "%s%s. %s" (cond (ne $label "") (printf "%s: " $label) "") $title $description }}
+  {{- $result = dict "url" $img.Permalink "alt" $alt }}
+{{- end }}
+{{- return $result }}

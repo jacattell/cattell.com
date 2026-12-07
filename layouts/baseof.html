@@ -6,19 +6,20 @@
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} – {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Params.summary }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
   <link rel="canonical" href="{{ .Permalink }}">
-  {{- /* Previews when the page is shared on social media. Set "image" and "imagealt" in a page's front matter to add a picture (1200 × 630 pixels). */}}
+  {{- /* Previews when the page is shared on social media. Each public page gets a picture drawn by layouts/_partials/social-image.html. To use your own picture instead, set "image" and "imagealt" in the page's front matter (1200 × 630 pixels). */}}
   <meta property="og:site_name" content="{{ site.Title }}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
   <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Params.summary }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  {{- with .Params.image }}
-  <meta property="og:image" content="{{ . | absURL }}">
+  {{- with partial "social-image.html" . }}{{ with .url }}
+  <meta property="og:image" content="{{ . }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  {{- with $.Params.imagealt }}<meta property="og:image:alt" content="{{ . }}">{{ end }}
+  {{- end }}
+  {{- with .alt }}<meta property="og:image:alt" content="{{ . }}">{{ end }}
   <meta name="twitter:card" content="summary_large_image">
-  {{- with $.Params.imagealt }}<meta name="twitter:image:alt" content="{{ . }}">{{ end }}
+  {{- with .alt }}<meta name="twitter:image:alt" content="{{ . }}">{{ end }}
   {{- else }}
   <meta name="twitter:card" content="summary">
   {{- end }}

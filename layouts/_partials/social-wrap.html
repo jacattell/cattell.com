@@ -1,0 +1,60 @@
+{{- /*
+  Splits text into lines that fit a width, for the social media pictures
+  (see social-image.html). Takes "text", "font" (bold or regular), "size" in
+  pixels, "width" in pixels and the most "lines". Returns "lines" and "cut",
+  which is true if the text didn't fit and the last line ends with "…".
+*/}}
+{{- $widths := index hugo.Data.fontwidths .font }}
+{{- $size := float .size }}
+{{- $max := float .width }}
+{{- $space := mul (index $widths " ") $size }}
+{{- $dots := mul (index $widths "…") $size }}
+{{- $lines := slice }}
+{{- $line := "" }}
+{{- $lineWidth := 0.0 }}
+{{- $cut := false }}
+{{- range $word := split (trim .text " ") " " }}
+  {{- if and $word (not $cut) }}
+    {{- $w := 0.0 }}
+    {{- range split $word "" }}{{ $w = add $w (mul (or (index $widths .) 0.7) $size) }}{{ end }}
+    {{- if eq $line "" }}
+      {{- $line = $word }}{{ $lineWidth = $w }}
+    {{- else if le (add $lineWidth $space $w) $max }}
+      {{- $line = printf "%s %s" $line $word }}{{ $lineWidth = add $lineWidth $space $w }}
+    {{- else if lt (len $lines) (sub $.lines 1) }}
+      {{- $lines = $lines | append $line }}
+      {{- $line = $word }}{{ $lineWidth = $w }}
+    {{- else }}
+      {{- $cut = true }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- if $cut }}
+  {{- /* Make room for "…" by dropping words from the end of the last line. */}}
+  {{- $words := split $line " " }}
+  {{- $kept := "" }}
+  {{- $keptWidth := 0.0 }}
+  {{- $full := false }}
+  {{- range $i, $word := $words }}{{ if not $full }}
+    {{- $w := 0.0 }}
+    {{- range split $word "" }}{{ $w = add $w (mul (or (index $widths .) 0.7) $size) }}{{ end }}
+    {{- $next := cond (eq $i 0) $w (add $keptWidth $space $w) }}
+    {{- if le (add $next $dots) $max }}
+      {{- $kept = cond (eq $i 0) $word (printf "%s %s" $kept $word) }}{{ $keptWidth = $next }}
+    {{- else }}
+      {{- $full = true }}
+    {{- end }}
+  {{- end }}{{ end }}
+  {{- $line = printf "%s…" (strings.TrimRight ",.;:–—" $kept) }}
+{{- end }}
+{{- /* One word too long for the line (like a long address): cut it letter by letter. */}}
+{{- if and (eq (len $lines) 0) (gt $lineWidth $max) }}
+  {{- $short := "" }}{{ $shortWidth := $dots }}
+  {{- range split $line "" }}
+    {{- $c := mul (or (index $widths .) 0.7) $size }}
+    {{- if le (add $shortWidth $c) $max }}{{ $short = printf "%s%s" $short . }}{{ $shortWidth = add $shortWidth $c }}{{ else }}{{ $cut = true }}{{ $shortWidth = add $max 1 }}{{ end }}
+  {{- end }}
+  {{- $line = printf "%s…" $short }}
+{{- end }}
+{{- with $line }}{{ $lines = $lines | append . }}{{ end }}
+{{- return (dict "lines" $lines "cut" $cut) }}
