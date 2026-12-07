@@ -5,7 +5,7 @@ description: "Senior delivery manager in UK government. Week notes, unconference
 
 Bring us together, make things better.
 
-I'm a senior delivery manager. I help teams build public services that work for the people who use them. I have worked in UK central government since 2012.
+I'm a senior [delivery manager](https://understand-digital-data-roles-skills.service.gov.uk/role/delivery-manager/). I help teams build public services that work for the people who use them. I have worked in UK central government since 2012.
 
 On this website you can:
 
