@@ -1,5 +1,6 @@
 ---
 title: "Work with me"
+date: "2026-11-09"
 lede: "I am a senior delivery manager. I have worked in central government since 2012."
 description: "How I can help your team deliver a product or service that works for the people who use it."
 ---

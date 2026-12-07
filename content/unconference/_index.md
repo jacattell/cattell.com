@@ -1,5 +1,6 @@
 ---
 title: "Unconference guide"
+date: "2026-11-09"
 weight: 0
 ---
 

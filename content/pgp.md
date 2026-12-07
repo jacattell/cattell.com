@@ -1,5 +1,6 @@
 ---
 title: "My public PGP key"
+date: "2026-12-07"
 description: "My public PGP key, where to get it, and how to use it to send me encrypted messages."
 lede: "Use my public key to send me messages that only I can read, and to check that files I sign really come from me."
 ---

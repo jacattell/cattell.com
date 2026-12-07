@@ -1,5 +1,6 @@
 ---
 title: "Senior delivery manager refresher curriculum"
+date: "2026-12-03"
 lede: "An 18-day, full-time refresher course for senior delivery managers, based on the government's skills framework."
 description: "An 18-day, full-time refresher course for senior delivery managers. It covers the Government Digital and Data Profession Capability Framework skills, with free and paid resources."
 noindex: true

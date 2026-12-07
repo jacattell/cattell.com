@@ -1,5 +1,6 @@
 ---
 title: "Security policy"
+date: "2026-12-07"
 description: "How to tell me about a security problem with this website, and what I will do about it."
 lede: "If you find a security problem with this website, please tell me. I will thank you and fix it."
 ---

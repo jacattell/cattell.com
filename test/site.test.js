@@ -141,7 +141,8 @@ test("week notes: titles, dates, newest first, and older/newer links", () => {
   assert.ok(index.indexOf("Week 47, 2026") < index.indexOf("Week 46, 2026"), "newest first");
   assert.match(page("/week-notes/2024/"), /Goal for the year:<\/strong> Come to terms with/);
   const home = page("/");
-  assert.match(home, /<h2 id="latest-notes">Latest week notes<\/h2>/);
+  assert.match(home, /<h2 id="latest-updates">Latest updates<\/h2>/);
+  assert.match(home, /class="note-kind">New page, /, "new pages with a date are listed");
   assert.equal((home.match(/class="note-summary"|<li>\s*<a href="\/week-notes\/20/g) || []).length > 0, true);
 });
 
