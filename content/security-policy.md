@@ -17,6 +17,12 @@ I'm James Arthur Cattell. I run this website for myself. There is no company or 
 
 Do not put passwords, keys or other people's personal information in your message. If you need to send something private, ask me in your first message and we can agree a safer way.
 
+## Encrypting your message
+
+If you want to encrypt your message, use my [public PGP key](https://keys.openpgp.org/vks/v1/by-fingerprint/CF98255A33864726AC95781BED2110779F2BBB4A).
+
+Its fingerprint is `CF98 255A 3386 4726 AC95 781B ED21 1077 9F2B BB4A`. Check that the key you download has this fingerprint before you use it.
+
 ## What this policy covers
 
 - www.cattell.com (this website)
