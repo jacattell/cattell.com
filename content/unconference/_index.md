@@ -15,7 +15,7 @@ Unconferences often:
 
 1. last a day or 2,
 2. start by creating an agenda,
-3. include parallel discussions that happen thoughout the event.
+3. include parallel discussions that happen throughout the event.
 
 ![Sticky notes containing discussion topics are stuck to a large glass wall, and arranged into rooms and times on a grid.](/assets/img/unconference-1.jpg)
 
@@ -25,6 +25,6 @@ I attend, organise and volunteer for unconferences big and small. I've done so f
 
 Initially, I used National Novel Writing Month (NaNoWriMo) in November 2023 to start this work. Special thanks to [Samantha Venia Logan](https://www.linkedin.com/in/samanthavlogan/) for 1-2-1 and group writing sessions.
 
-The uncompleted text is in a [collaborate document](https://docs.google.com/document/d/1tXNFwCKYfDX3FB8v3Gp7DAXlQDMJ1EdAmfwMBdaV4SE/edit?usp=sharing).
+The uncompleted text is in a [collaborative document](https://docs.google.com/document/d/1tXNFwCKYfDX3FB8v3Gp7DAXlQDMJ1EdAmfwMBdaV4SE/edit?usp=sharing).
 
 All content is licensed under the Creative Commons.
