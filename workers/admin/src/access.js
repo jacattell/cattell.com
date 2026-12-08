@@ -37,8 +37,12 @@ export async function verifyAccess(request, env, fetcher = fetch, now = Date.now
   try { keys = await publicKeys(env.ACCESS_TEAM, fetcher, now); } catch (e) { console.error(e.message); return null; }
   const jwk = keys.find((k) => k.kid === header.kid);
   if (!jwk) return null;
-  const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
-  const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64urlBytes(parts[2]), new TextEncoder().encode(`${parts[0]}.${parts[1]}`));
+  // A broken signature or key is treated as "not signed in" (403), not as a server error (500).
+  let ok;
+  try {
+    const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+    ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64urlBytes(parts[2]), new TextEncoder().encode(`${parts[0]}.${parts[1]}`));
+  } catch { return null; }
   if (!ok) return null;
 
   const seconds = Math.floor(now / 1000);

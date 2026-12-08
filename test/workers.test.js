@@ -167,6 +167,12 @@ test("admin: Access sign-ins are checked: signature, audience, issuer, expiry an
   assert.equal(await verifyAccess(signed(accessJwt()), { ...accessEnv, ACCESS_AUD: "" }, certs), null, "not set up: nobody gets in");
   const none = `${b64u({ alg: "none", kid: "k1" })}.${b64u({ aud: [AUD], iss: `https://${TEAM}`, email: "james@example.com", exp: 9e9 })}.`;
   assert.equal(await verifyAccess(signed(none), accessEnv, certs), null, "unsigned tokens");
+  const [h, c] = accessJwt().split(".");
+  assert.equal(await verifyAccess(signed(`${h}.${c}.!!not-base64!!`), accessEnv, certs), null, "broken signature: refused, not an error");
+  const badCerts = async () => new Response(JSON.stringify({ keys: [{ kid: "k1", kty: "RSA", n: "x", e: "y" }] }));
+  resetKeyCache();
+  assert.equal(await verifyAccess(signed(accessJwt()), accessEnv, badCerts), null, "broken key data: refused, not an error");
+  resetKeyCache();
 });
 
 test("admin: every page and API needs the sign-in", async () => {
