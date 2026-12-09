@@ -21,6 +21,12 @@
 /assets/*
   Cache-Control: public, max-age=86400
 
+/downloads/linux-inside-sticker.png
+  Content-Disposition: attachment; filename="linux-inside-sticker.png"
+
+/downloads/linux-inside-sticker.svg
+  Content-Disposition: attachment; filename="linux-inside-sticker.svg"
+
 /hidden/*
   X-Robots-Tag: noindex, nofollow
 /contact/thanks/*
