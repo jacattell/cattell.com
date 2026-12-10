@@ -255,6 +255,9 @@ test("the contact form encrypts messages, and says so", () => {
   assert.match(html, /encrypts your message/);
   assert.doesNotMatch(html, /<script[^>]*src="[^"]*openpgp/, "the library loads only when someone starts writing");
   assert.doesNotMatch(page("/feedback/"), /data-encrypt/, "only the contact form");
+  // The visible message box has no name, so a browser can never send its plain text.
+  assert.doesNotMatch(/<textarea[^>]*id="message"[^>]*>/.exec(html)[0], /\sname=/, "the message box has no name");
+  assert.doesNotMatch(read("assets/js/forms.js"), /text\.name\s*=|text\.setAttribute\(\s*["']name/, "the script never gives the message box a name");
 });
 
 test("the PGP key page shows the key, its fingerprint and a download, and the contact page links to it", () => {
