@@ -22,7 +22,7 @@
 (() => {
   const form = document.querySelector("form[data-encrypt-script]");
   if (!form) return;
-  const text = form.querySelector("#message");
+  const text = form.querySelector("#message"); // never given a name, so the plain text is never sent
   const problem = document.getElementById("encrypt-problem");
   const button = form.querySelector('button[type="submit"]');
   const buttonText = button.textContent;
@@ -47,7 +47,6 @@
   // Puts the form back as it was (for example after pressing Back in the browser).
   const reset = () => {
     form.querySelector('input[name="message"]')?.remove();
-    text.name = "message";
     button.disabled = false;
     button.textContent = buttonText;
   };
@@ -67,7 +66,6 @@
       field.type = "hidden";
       field.name = "message";
       field.value = encrypted;
-      text.removeAttribute("name"); // so the unencrypted text is not sent
       form.append(field);
       button.textContent = "Sending…";
       form.submit();
