@@ -21,16 +21,14 @@ async function download() {
   if (!platform || !arch) throw new Error(`Install Hugo ${want} yourself: https://gohugo.io/installation/`);
   const file = platform === "darwin" ? `hugo_${want}_darwin-universal.tar.gz` : `hugo_${want}_linux-${arch}.tar.gz`;
   const base = `https://github.com/gohugoio/hugo/releases/download/v${want}`;
-  const dir = path.join(os.tmpdir(), `hugo-${want}`);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), `hugo-${want}-`)); // new private folder each time
   const bin = path.join(dir, "hugo");
-  if (fs.existsSync(bin) && installed(bin)) return bin;
   console.log(`Downloading Hugo ${want}…`);
   const get = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(`${r.status} for ${url}`); return Buffer.from(await r.arrayBuffer()); };
   const [archive, sums] = await Promise.all([get(`${base}/${file}`), get(`${base}/hugo_${want}_checksums.txt`)]);
   const expected = sums.toString().split("\n").find((l) => l.trim().endsWith(` ${file}`))?.split(/\s+/)[0];
   const actual = crypto.createHash("sha256").update(archive).digest("hex");
   if (!expected || expected !== actual) throw new Error(`Hugo download didn't match its checksum (${file}).`);
-  fs.mkdirSync(dir, { recursive: true });
   const tgz = path.join(dir, file);
   fs.writeFileSync(tgz, archive);
   execFileSync("tar", ["-xzf", tgz, "-C", dir, "hugo"]);

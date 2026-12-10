@@ -53,8 +53,15 @@ export class RateLimiter {
     const recent = (this.hits.get(key) || []).filter((t) => now - t < this.windowMs);
     const ok = recent.length < this.limit;
     if (ok) recent.push(now);
+    this.hits.delete(key); // so the map stays in order, least recently seen first
     this.hits.set(key, recent);
-    if (this.hits.size > 10000) for (const [k, t] of this.hits) if (!t.some((x) => now - x < this.windowMs)) this.hits.delete(k);
+    // Keep the map small. Each request removes at most 20 of the oldest entries.
+    let removed = 0;
+    for (const k of this.hits.keys()) {
+      if (this.hits.size <= 10000 || removed >= 20) break;
+      this.hits.delete(k);
+      removed++;
+    }
     return ok;
   }
 }

@@ -12,6 +12,7 @@ import { verifyAccess, resetKeyCache } from "../workers/admin/src/access.js";
 import { pkcs1ToPkcs8, appJwt, importPrivateKey, resetTokenCache } from "../workers/admin/src/github.js";
 import { parseNote, buildNote, safeFrontMatterLine, isoWeekStart, handleNotes, base64ToUtf8 } from "../workers/admin/src/notes.js";
 import { renderMarkdown, safeUrl } from "../workers/admin/src/markdown.js";
+import { RateLimiter } from "../workers/shared/http.js";
 
 // ---------- fakes ----------
 const ctx = () => { const waits = []; return { waits, waitUntil: (p) => waits.push(p) }; };
@@ -326,4 +327,22 @@ test("forms stop reading a request that is too big", async () => {
   const { handleForm } = await import("../workers/public/src/forms.js");
   const bigForm = await handleForm(post(endless(), { "Content-Type": "application/x-www-form-urlencoded", "CF-Connecting-IP": "198.51.100.78" }), {});
   assert.match(await bigForm.text(), /too long to send/);
+});
+
+test("unknown form names, including inherited ones, get the normal error", () => {
+  for (const name of ["constructor", "__proto__", "toString", "hasOwnProperty", "nope", undefined, ["contact"]]) {
+    assert.match(validateForm({ form: name }).error, /could not be found/, String(name));
+  }
+});
+
+test("the in-memory rate limiter stays small and does little work per request", () => {
+  let now = 0;
+  const limiter = new RateLimiter(5, 60_000, () => now);
+  for (let i = 0; i < 10_100; i++) { now += 1; limiter.allow(`ip-${i}`); }
+  assert.ok(limiter.hits.size <= 10_100 && limiter.hits.size >= 10_000);
+  for (let i = 0; i < 200; i++) { now += 1; limiter.allow(`new-${i}`); }
+  assert.ok(limiter.hits.size <= 10_100, "growth is bounded");
+  assert.equal(limiter.allow("same"), true);
+  for (let i = 0; i < 4; i++) limiter.allow("same");
+  assert.equal(limiter.allow("same"), false, "still limits one visitor");
 });
