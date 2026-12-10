@@ -1,6 +1,7 @@
 // Week notes: reading and saving content/week-notes/YEAR/WEEK.md in the GitHub repo.
 import { github } from "./github.js";
 import { json } from "../../shared/http.js";
+import { readText } from "../../shared/body.js";
 import { renderMarkdown } from "./markdown.js";
 
 const NOTES_DIR = "content/week-notes";
@@ -85,7 +86,7 @@ export async function handleNotes(action, request, env, send = fetch) {
   }
 
   if (action === "note" && request.method === "PUT") {
-    const input = await request.json().catch(() => null);
+    const input = await readJson(request, null);
     if (!input || !NOTE_PATH.test(input.path || "")) return json(400, { error: "That isn't a week note. Week numbers go from 1 to 53." });
     const [, year, week] = NOTE_PATH.exec(input.path).map(Number);
     if (typeof input.body !== "string" || !input.body.trim()) return json(400, { error: "The note is empty." });
@@ -115,8 +116,18 @@ export async function handleNotes(action, request, env, send = fetch) {
   }
 
   if (action === "preview" && request.method === "POST") {
-    const input = await request.json().catch(() => ({}));
+    const input = await readJson(request, {});
     return json(200, { html: renderMarkdown(String(input.body || "").slice(0, 200_000)) });
   }
   return json(404, { error: "Not found." });
+}
+
+// Reads a JSON request, but never more than 1 MB (the note itself is limited to 200,000 characters).
+async function readJson(request, fallback) {
+  try {
+    const text = await readText(request, 1_000_000);
+    return text === null ? fallback : JSON.parse(text);
+  } catch {
+    return fallback;
+  }
 }
