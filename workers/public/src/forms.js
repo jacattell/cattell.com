@@ -46,7 +46,7 @@ const EMAIL = /^[^\s@<>()",;]+@[^\s@<>()",;]+\.[^\s@<>()",;]+$/;
 
 /** Checks a form's answers. Returns { form, values } or { error }. */
 export function validateForm(data) {
-  const form = FORMS[data.form];
+  const form = typeof data.form === "string" && Object.hasOwn(FORMS, data.form) ? FORMS[data.form] : null;
   if (!form) return { error: "The form could not be found." };
   const values = {};
   for (const f of form.fields) {
@@ -101,10 +101,11 @@ export async function handleForm(request, env = {}, send = fetch) {
   } catch {
     return problemPage("The form could not be read.");
   }
-  const back = FORMS[data.form]?.page || "/";
+  const known = typeof data.form === "string" && Object.hasOwn(FORMS, data.form) ? FORMS[data.form] : null;
+  const back = known?.page || "/";
 
   // Spam trap: people can't see this field, but automated spammers fill it in.
-  if (data.website) return redirect(site + (FORMS[data.form]?.thanks || "/"));
+  if (data.website) return redirect(site + (known?.thanks || "/"));
 
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   if (await limited(env.FORM_LIMIT, perHour, ip)) return problemPage("You have sent several forms recently. Please try again later, or message me on Bluesky, Mastodon or LinkedIn instead.", back);
