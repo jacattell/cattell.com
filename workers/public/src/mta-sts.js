@@ -9,11 +9,11 @@
 // mode: enforce  = refuse to deliver if TLS or the MX name doesn't check out. Switch only after a few days of clean reports.
 export const MTA_STS_POLICY = [
   "version: STSv1",
-  "mode: testing",
+  "mode: enforce",
   "mx: smtp.google.com",
   "mx: aspmx.l.google.com",
   "mx: *.aspmx.l.google.com",
-  "max_age: 86400",
+  "max_age: 604800",
   "",
 ].join("\r\n");
 
