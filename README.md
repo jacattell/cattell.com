@@ -25,6 +25,7 @@ Add a file at `content/week-notes/YEAR/WEEK.md`, for example `content/week-notes
 ---
 title: "Week 47, 2026"
 date: "2026-11-16"
+publishDate: "2026-11-22"
 summary: "New project, UKGovCamp planning"
 ---
 
@@ -34,6 +35,7 @@ It started on Monday...
 ```
 
 - `date` is the Monday of the [ISO week](https://en.wikipedia.org/wiki/ISO_week_date).
+- `publishDate` is the day you first publish the note. The editor adds it automatically. Keep it unchanged when editing. Latest updates uses this date, falling back to `date` for older notes.
 - No leading zero in the file name: `7.md`, not `07.md`.
 - A new year needs `content/week-notes/YEAR/_index.md`.
 - Markdown can't contain HTML. For a YouTube video, write `{{< video id="VIDEO-ID" title="Title" >}}`.

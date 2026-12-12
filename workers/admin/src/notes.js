@@ -94,6 +94,10 @@ export async function handleNotes(action, request, env, send = fetch) {
     const other = input.other ?? [];
     if (!Array.isArray(other) || other.length > 20 || !other.every(safeFrontMatterLine)) return json(400, { error: "The note's settings were not in the right format." });
     const summary = String(input.summary || "").replace(/\s+/g, " ").trim().slice(0, 300);
+    // Preserve the first publication date on later saves.
+    if (!input.sha && !other.some(line => /^publishDate\s*:/i.test(line))) {
+      other.push(`publishDate: "${new Date().toISOString().slice(0, 10)}"`);
+    }
     const content = buildNote({ year, week, summary, other, body: input.body });
     const message = String(input.message || "").replace(/\s+/g, " ").trim().slice(0, 200) || `${input.sha ? "Update" : "Add"} week note: week ${week}, ${year}`;
 
@@ -112,7 +116,7 @@ export async function handleNotes(action, request, env, send = fetch) {
       return json(409, { error: input.sha ? "This note was changed somewhere else since you opened it. Copy your text, reload the note, and try again." : "A note for that week already exists. Open it from the list instead." });
     }
     if (!saved.ok) return json(502, { error: "GitHub didn't accept the change. Please try again." });
-    return json(200, { sha: saved.data.content?.sha, commit: saved.data.commit?.html_url, url: `${env.SITE || "https://www.cattell.com"}/week-notes/${year}/${week}/` });
+    return json(200, { other, sha: saved.data.content?.sha, commit: saved.data.commit?.html_url, url: `${env.SITE || "https://www.cattell.com"}/week-notes/${year}/${week}/` });
   }
 
   if (action === "preview" && request.method === "POST") {

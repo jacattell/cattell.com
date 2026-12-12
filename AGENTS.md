@@ -28,4 +28,6 @@ After merging, check that Cloudflare Pages published the change successfully, an
 
 ## New pages
 
+For a week note, keep `date` as the Monday of the week and set `publishDate` to the day it first goes live. Keep both dates when editing.
+
 When you add a new page, put `date: "YYYY-MM-DD"` (the day it was made) in its front matter. Pages with a date are listed under "Latest updates" on the home page. Leave the date off pages that should not be listed, such as "thank you" and result pages.

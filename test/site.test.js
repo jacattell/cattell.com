@@ -146,6 +146,19 @@ test("week notes: titles, dates, newest first, and older/newer links", () => {
   assert.equal((home.match(/class="note-summary"|<li>\s*<a href="\/week-notes\/20/g) || []).length > 0, true);
 });
 
+test("Latest updates uses publication dates while week notes keep their Mondays", () => {
+  const dates = walk("content").filter(f => f.endsWith(".md")).flatMap(f => {
+    const front = read(f).split("---")[1] || "";
+    const date = /^date: "(.*?)"/m.exec(front)?.[1];
+    return date ? [/^publishDate: "(.*?)"/m.exec(front)?.[1] || date] : [];
+  });
+  const expected = dates.sort().reverse().slice(0, 6);
+  const actual = [...page("/").matchAll(/class="note-kind">[^,]+, ([^<]+)</g)].map(m => m[1]);
+  const format = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" });
+  assert.deepEqual(actual, expected.map(d => format.format(new Date(d))));
+  assert.match(page("/week-notes/2026/50/"), /Monday 7 December 2026/);
+});
+
 test("the week notes feed lists the newest notes", () => {
   const feed = read(path.join(OUT, "week-notes", "feed.xml"));
   assert.match(feed, /^<\?xml version="1.0" encoding="utf-8"\?>\s*<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom"/);

@@ -159,6 +159,7 @@
       try {
         const saved = await api("note", { method: "PUT", body: JSON.stringify({ path, summary: form.summary.value, body: form.body.value, other: note.other, sha: note.sha, message: form.message.value }) });
         note.sha = saved.sha;
+        note.other = saved.other ?? note.other;
         dirty = false;
         if (isNew) { history.replaceState(null, "", `?note=${path}`); isNew = false; h1.textContent = `Edit: ${title(path)}`; }
         form.message.value = "";

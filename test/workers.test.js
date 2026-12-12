@@ -263,9 +263,16 @@ test("week notes: lists, opens and saves notes in the repo as the GitHub app", a
   const put = (body) => api("note", { method: "PUT", body: JSON.stringify(body) });
   const saved = await put({ path: "2027/1", summary: "New year", body: "First note of 2027" });
   assert.equal(saved.status, 200);
-  assert.equal((await saved.json()).url, "https://www.cattell.com/week-notes/2027/1/");
+  const created = await saved.json();
+  assert.equal(created.url, "https://www.cattell.com/week-notes/2027/1/");
   assert.match(files.get("content/week-notes/2027/_index.md"), /title: "Week notes 2027"/, "a new year gets its list page");
-  assert.match(files.get("content/week-notes/2027/1.md"), /^---\ntitle: "Week 1, 2027"\ndate: "2027-01-04"\nsummary: "New year"\n---\n\nFirst note of 2027\n$/);
+  const published = `publishDate: "${new Date().toISOString().slice(0, 10)}"`;
+  assert.deepEqual(created.other, [published]);
+  assert.equal(files.get("content/week-notes/2027/1.md"), `---\ntitle: "Week 1, 2027"\ndate: "2027-01-04"\nsummary: "New year"\n${published}\n---\n\nFirst note of 2027\n`);
+  const original = ['publishDate: "2026-11-15"'];
+  const edited = await put({ path: "2026/46", sha: note.sha, body: "Edited", other: original });
+  assert.equal(edited.status, 200);
+  assert.deepEqual(parseNote(files.get("content/week-notes/2026/46.md")).other, original);
   assert.equal((await put({ path: "2026/46", body: "x" })).status, 409, "won't overwrite without the sha");
   assert.equal((await put({ path: "2026/45", body: "x", other: ["---\nevil: true"] })).status, 400);
   assert.equal((await put({ path: "2026/45", body: "  " })).status, 400);
