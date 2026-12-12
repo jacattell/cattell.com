@@ -114,21 +114,11 @@ There is a [security policy](/security-policy/) and a [security.txt](/.well-know
 
 ## Tests
 
-Every change runs through tests on [GitHub Actions](https://github.com/features/actions) before it can go live. They check that:
+When I change a page, GitHub Actions builds the whole website and checks it for problems. This includes opening every page in a browser in light and dark mode.
 
-- every page has a language, a title, one main heading, a skip link and landmarks
-- headings don't skip levels, and every image and link has text
-- form fields have labels
-- there are no inline scripts or styles, and nothing loads from other websites
-- every page is under the page weight budget: less than 100 KB of code and text, and no picture over 500 KB
-- the Workers behave as they should, including the sign-in checks
-- contact messages really are encrypted, and can't be read without my private key
+A separate check looks for broken links every Monday. Dependabot also checks for updates to the software I use.
 
-A separate test opens every page in a real browser and checks it with [axe](https://github.com/dequelabs/axe-core) against WCAG 2.2 AA, in both light and dark mode.
-
-Every Monday, [lychee](https://lychee.cli.rs/) checks every link on the website and tells me about broken ones.
-
-[Dependabot](https://docs.github.com/en/code-security/dependabot) tells me when a tool the tests use has a new version. GitHub Actions are pinned to an exact version, so they can't change without me knowing.
+[How I test this website](/tech-stack/tests/) explains what each test checks, when it runs and what it can miss.
 
 Every commit must be signed, and nobody can force-push to the main branch.
 
