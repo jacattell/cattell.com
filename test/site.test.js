@@ -159,6 +159,17 @@ test("Latest updates uses publication dates while week notes keep their Mondays"
   assert.match(page("/week-notes/2026/50/"), /Monday 7 December 2026/);
 });
 
+test("All updates includes every dated page and starts with the homepage updates", () => {
+  assert.match(page("/"), /<a href="\/updates\/">All updates<\/a>/);
+  const links = html => [...html.matchAll(/class="note-kind">[^<]+<\/span>\s*<a href="([^"]+)"/g)].map(m => m[1]);
+  const updates = links(page("/updates/"));
+  assert.deepEqual(updates.slice(0, 6), links(page("/")));
+  const dated = walk("content").filter(f => f.endsWith(".md") && /^date: "/m.test(read(f).split("---")[1] || ""));
+  assert.equal(new Set(updates).size, dated.length);
+  assert.ok(updates.includes("/week-notes/2024/46/"));
+  assert.ok(updates.includes("/linux-inside/"));
+});
+
 test("the week notes feed lists the newest notes", () => {
   const feed = read(path.join(OUT, "week-notes", "feed.xml"));
   assert.match(feed, /^<\?xml version="1.0" encoding="utf-8"\?>\s*<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom"/);
