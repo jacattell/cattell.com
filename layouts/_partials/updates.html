@@ -1,0 +1,14 @@
+{{- /* Week notes, plus any other page with a date in its front matter. Add a date to a new page to list it here. */}}
+{{- $notes := where (where site.RegularPages "Section" "week-notes") "Kind" "page" }}
+{{- $pages := where (where site.Pages "Section" "ne" "week-notes") "Params.date" "!=" nil }}
+{{- $updates := (union $notes $pages).ByPublishDate.Reverse }}
+{{- if .IsHome }}{{ $updates = first 6 $updates }}{{ end }}
+<ul class="note-list">
+  {{- range $updates }}
+  <li>
+    <span class="note-kind">{{ if eq .Section "week-notes" }}Week note{{ else }}New page{{ end }}, {{ .PublishDate.Format "2 January 2006" }}</span>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{- with or .Params.summary .Description }}<span class="note-summary">{{ . }}</span>{{ end }}
+  </li>
+  {{- end }}
+</ul>
