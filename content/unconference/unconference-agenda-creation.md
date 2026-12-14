@@ -32,5 +32,4 @@ A full unconference grid
 - [Bluesky](https://bsky.app/profile/jacattell.bsky.social/post/3kshf22luwr2z),
 - [LinkedIn](https://www.linkedin.com/posts/activity-7196153176503271424-qrPP),
 - [Mastodon](https://mastodon.me.uk/@jacattell/112439892618722725),
-- [Medium](https://jacattell.medium.com/unconference-agenda-creation-a3d3ea720fb5),
-- [X (formerly Twitter)](https://x.com/jaCattell/status/1790387377988370685).
+- [Medium](https://jacattell.medium.com/unconference-agenda-creation-a3d3ea720fb5).
