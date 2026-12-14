@@ -32,5 +32,4 @@ Unconference rules benefit attendees. You can get up and move between discussion
 - [Bluesky](https://bsky.app/profile/jacattell.bsky.social/post/3ksh3w3i2h32v),
 - [LinkedIn](https://www.linkedin.com/posts/activity-7196112105203290112-1tT7),
 - [Mastodon](https://mastodon.me.uk/@jacattell/112439251410273686),
-- [Medium](https://jacattell.medium.com/how-an-unconference-is-different-from-a-conference-cde865505545),
-- [X (formerly Twitter)](https://x.com/jaCattell/status/1790346389509017720).
+- [Medium](https://jacattell.medium.com/how-an-unconference-is-different-from-a-conference-cde865505545).
