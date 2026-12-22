@@ -1,0 +1,27 @@
+#wifi-tools { margin-bottom: 1rem; }
+.wifi-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1rem;
+  background: #edf6fa;
+  border-radius: .5rem;
+}
+.wifi-map a { fill: #00524f; text-decoration: none; }
+.wifi-map line { stroke: #00524f; stroke-width: 2; }
+.wifi-map text { fill: white; font: bold 15px system-ui, sans-serif; }
+.wifi-map a:nth-of-type(5) text { font-size: 13px; }
+.wifi-map a:hover, .wifi-map a:focus { fill: #ffdd00; }
+.wifi-map a:hover text, .wifi-map a:focus text { fill: #0b0c0c; }
+.wifi-map a:focus rect { stroke: #0b0c0c; stroke-width: 3; }
+.wifi-map a[data-empty]:not(:hover):not(:focus) { fill: #505a5f; }
+.wifi-area:target h3 { border-left: .35rem solid var(--link); padding-left: .6rem; }
+@media (max-width: 32rem) {
+  
+  .wifi-map text { font-size: 16px; }
+  .wifi-map a:nth-of-type(2) text { font-size: 15px; }
+}
+@media (forced-colors: active) {
+  .wifi-map rect { fill: Canvas; stroke: LinkText; }
+  .wifi-map text { fill: LinkText; }
+}
