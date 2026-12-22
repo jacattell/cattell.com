@@ -1,0 +1,53 @@
+{{ define "head" }}
+  {{ with resources.Get "css/govwifi.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{ end }}
+  {{ with resources.Get "js/govwifi.js" | minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+  {{ end }}
+{{ end }}
+
+{{ define "main" }}
+<article class="prose">
+  <h1>{{ .Title }}</h1>
+  <p>Choose an area to see which organisations use GovWifi. The numbers count directory entries, not hotspots. Check with the building before you travel.</p>
+  <div id="wifi-tools" hidden>
+    <label for="wifi-search">Search by organisation or area</label>
+    <input id="wifi-search" type="search" autocomplete="off">
+    <div class="button-row">
+      <button type="button" class="button-secondary" id="wifi-reset">Show all</button>
+      <span id="wifi-count" role="status"></span>
+    </div>
+  </div>
+  <a href="#directory">Skip to the directory</a>
+  <svg class="wifi-map" viewBox="0 0 580 534" role="group" aria-label="GovWifi organisations by area of the UK">
+    <g fill="#c9e5db" stroke="#487b72" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M191 36 211 41 222 36 255 40 264 35 259 52 227 76 247 72 257 78 293 76 303 83 294 108 270 137 252 144 265 149 251 155 229 153 266 162 280 172 292 181 301 208 308 232 322 244 326 256 345 274 350 290 326 291 345 298 352 316 345 325 360 330 371 321 396 326 409 338 405 356 393 372 382 376 388 386 378 393 363 395 401 399 408 408 390 417 381 426 348 435 323 432 310 439 291 437 283 446 259 449 251 441 226 451 217 471 203 464 184 472 175 468 158 482 151 478 135 486 130 480 145 474 151 460 167 451 179 430 193 424 214 425 230 421 248 406 221 414 205 408 194 396 171 402 159 391 177 382 199 379 214 357 211 345 190 350 207 335 203 320 225 315 245 316 257 302 246 297 259 286 249 277 261 266 249 258 238 235 246 220 260 213 237 215 223 222 204 215 186 226 187 212 205 188 210 168 193 155 173 204 166 201 179 162 166 151 185 139 157 129 171 118 182 119 175 101 184 95 174 84 185 74 178 65 189 57Z"/>
+      <path d="M86 217 108 211 115 201 140 199 151 219 139 223 153 236 144 250 128 249 120 243 108 250 92 240 75 246 68 232 90 228Z M144 80 162 88 158 103 141 95 135 83Z M111 58 130 38 139 45 119 67 108 72Z M101 84 107 78 101 107 94 116Z M247 23 259 13 267 23 254 29Z M198 311 205 320 194 328 184 316Z M219 251 228 239 226 252 216 259Z M306 445 319 441 311 451Z"/>
+    </g>
+    {{ range $i, $area := .Params.areas }}
+      {{ with $area.point }}
+        {{ $x := index . 2 }}{{ $y := index . 3 }}
+        <a href="#area-{{ $i }}" aria-label="{{ $area.name }} ({{ len $area.names }})">
+          <line x1="{{ index . 0 }}" y1="{{ index . 1 }}" x2="{{ if lt $x 100 }}{{ add $x 158 }}{{ else }}{{ $x }}{{ end }}" y2="{{ add $y 20 }}"/>
+          <circle cx="{{ index . 0 }}" cy="{{ index . 1 }}" r="6"/>
+          <rect x="{{ $x }}" y="{{ $y }}" width="{{ if eq $i 4 }}214{{ else }}171{{ end }}" height="40" rx="6"/>
+          <text x="{{ add $x 5 }}" y="{{ add $y 26 }}">{{ $area.name }} ({{ len $area.names }})</text>
+        </a>
+      {{ end }}
+    {{ end }}
+  </svg>
+  <p>Some organisations cover more than one area. See <a href="#area-12">other organisations</a>.</p>
+  {{ .Content }}
+  <h2 id="directory" tabindex="-1">Directory</h2>
+  <p id="wifi-empty" hidden>No matches. Try a shorter name or <a href="https://www.wifi.service.gov.uk/organisations-using-govwifi/">check the official list</a>.</p>
+  {{ range $i, $area := .Params.areas }}
+    <section class="wifi-area" id="area-{{ $i }}" tabindex="-1">
+      <h3>{{ $area.name }}</h3>
+      <ul>{{ range $area.names }}<li>{{ . }}</li>{{ end }}</ul>
+      <a href="#main">Back to the map</a>
+    </section>
+  {{ end }}
+</article>
+{{ partial "share.html" . }}
+{{ end }}
