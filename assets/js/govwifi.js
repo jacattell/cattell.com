@@ -21,10 +21,10 @@
       }
       total += count;
       section.hidden = !count;
-      const number = link.querySelector('tspan');
-      if (number) {
-        number.textContent = count;
-        link.setAttribute('aria-label', name + ' (' + count + ')');
+      const label = link.querySelector('text');
+      if (label) {
+        label.textContent = name + ' (' + count + ')';
+        link.setAttribute('aria-label', label.textContent);
         link.toggleAttribute('data-empty', !count);
       } else {
         link.parentElement.hidden = !count;
