@@ -31,8 +31,8 @@
         <a href="#area-{{ $i }}" aria-label="{{ $area.name }} ({{ len $area.names }})">
           <line x1="{{ index . 0 }}" y1="{{ index . 1 }}" x2="{{ if lt $x 100 }}{{ add $x 158 }}{{ else }}{{ $x }}{{ end }}" y2="{{ add $y 20 }}"/>
           <circle cx="{{ index . 0 }}" cy="{{ index . 1 }}" r="6"/>
-          <rect x="{{ $x }}" y="{{ $y }}" width="{{ if eq $i 4 }}210{{ else }}166{{ end }}" height="40" rx="6"/>
-          <text x="{{ add $x 8 }}" y="{{ add $y 26 }}">{{ $area.name }} <tspan>{{ len $area.names }}</tspan></text>
+          <rect x="{{ $x }}" y="{{ $y }}" width="{{ if eq $i 4 }}214{{ else }}171{{ end }}" height="40" rx="6"/>
+          <text x="{{ add $x 5 }}" y="{{ add $y 26 }}">{{ $area.name }} ({{ len $area.names }})</text>
         </a>
       {{ end }}
     {{ end }}
