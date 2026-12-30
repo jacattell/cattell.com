@@ -493,13 +493,13 @@ areas:
 - [Loughborough University](https://www.lboro.ac.uk/services/it/topics/guest-wifi/) lists GovWifi among its wireless networks for guests.
 - [Wirral Council](https://www.wirral.gov.uk/libraries-and-archives/privacy-notice-use-public-wifi) lists GovWifi as one way to connect to its public wifi.
 
+[Find out how to connect to GovWifi](https://www.wifi.service.gov.uk/connect-to-govwifi/).
+
 ## Staff workspaces in Northern Ireland
 
 [Connect2 regional hubs](https://www.finance-ni.gov.uk/articles/connect2-regional-hubs) are for staff from Northern Ireland Civil Service departments and their arm’s-length bodies. Register before you visit. If you don’t use ITAssist, you can use GovWifi.
 
 The hubs are in Ballykelly, Ballymena, Bangor, Derry, Downpatrick, Omagh and Portadown.
-
-[Find out how to connect to GovWifi](https://www.wifi.service.gov.uk/connect-to-govwifi/).
 
 ## About this map
 
