@@ -483,10 +483,21 @@ areas:
 
 ## Places with visitor information
 
+- [Time Square, Bracknell](https://www.bracknell-forest.gov.uk/help/govwifi) offers free GovWifi. If you can’t sign up yourself, ask a member of staff for help.
+- [Bracknell Forest libraries](https://www.bracknell-forest.gov.uk/libraries/using-your-library/computers-and-printing) have wifi instructions in each library and link to the council’s GovWifi guide.
 - [County Hall, Exeter](https://www.devon.gov.uk/help/visiting-county-hall/) offers free GovWifi to visitors.
+- [Gloucestershire Coroner’s Court](https://coroner.gloucestershire.gov.uk/useful-information/information-for-lawyers-ips--other-court-users-/) offers both GovWifi and free public wifi.
+- [Hampshire County Council](https://www.hants.gov.uk/itsupport/wifi/wifi-guests) offers free GovWifi to guests. If you’re visiting [Hampshire Archives in Winchester](https://www.hants.gov.uk/librariesandarchives/archives/visit-us), sign up before you go. The mobile signal is poor inside.
 - [Lancashire libraries](https://www.lancashire.gov.uk/libraries-and-archives/libraries/computers-and-wi-fi-in-libraries/) offer GovWifi to public sector workers and partners.
 - [Greater Manchester Combined Authority and Fire and Rescue Service](https://www.greatermanchester-ca.gov.uk/contact/communications-and-engagement/gmca-wifi/) explain how guests can connect in their buildings.
 - [Loughborough University](https://www.lboro.ac.uk/services/it/topics/guest-wifi/) lists GovWifi among its wireless networks for guests.
+- [Wirral Council](https://www.wirral.gov.uk/libraries-and-archives/privacy-notice-use-public-wifi) lists GovWifi as one way to connect to its public wifi.
+
+## Staff workspaces in Northern Ireland
+
+[Connect2 regional hubs](https://www.finance-ni.gov.uk/articles/connect2-regional-hubs) are for staff from Northern Ireland Civil Service departments and their arm’s-length bodies. Register before you visit. If you don’t use ITAssist, you can use GovWifi.
+
+The hubs are in Ballykelly, Ballymena, Bangor, Derry, Downpatrick, Omagh and Portadown.
 
 [Find out how to connect to GovWifi](https://www.wifi.service.gov.uk/connect-to-govwifi/).
 
