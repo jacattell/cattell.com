@@ -12,7 +12,13 @@ test('GovWifi has a linked directory even without scripts', () => {
     assert.ok(page.includes('href="#' + id + '"'));
     const rows = [...body.matchAll(/<li>(.*?)<\/li>/g)].map(m => m[1]);
     assert.ok(rows.length > 0);
-    names.push(...rows);
+    for (const row of rows) {
+      assert.match(row, /^<a href="https:\/\/[^"]+">[^<]+<\/a>(?: (?:&amp;|&) <a href="https:\/\/[^"]+">[^<]+<\/a>)?$/);
+      for (const [, href] of row.matchAll(/href="([^"]+)"/g)) {
+        assert.ok(new URL(href).hostname.includes('.'), href);
+      }
+      names.push(row.replace(/<[^>]+>/g, ''));
+    }
     if (!body.includes('Other organisations')) {
       const area = body.match(/<h3>(.*?)<\/h3>/)[1];
       assert.ok(page.includes('aria-label="' + area + ' (' + rows.length + ')"'), area);
@@ -20,6 +26,7 @@ test('GovWifi has a linked directory even without scripts', () => {
   }
   assert.equal(new Set(names).size, names.length);
   assert.ok(names.includes('Stockport Metropolitan Borough Council'));
+  assert.ok(page.includes('<a href="https://www.stockport.gov.uk/">Stockport Metropolitan Borough Council</a>'));
   assert.ok(!names.includes('Automated Test 2'));
 });
 
