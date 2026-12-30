@@ -44,7 +44,11 @@
   {{ range $i, $area := .Params.areas }}
     <section class="wifi-area" id="area-{{ $i }}" tabindex="-1">
       <h3>{{ $area.name }}</h3>
-      <ul>{{ range $area.names }}<li>{{ . }}</li>{{ end }}</ul>
+      <ul>
+        {{ range $area.names }}
+          <li><a href="{{ .url }}">{{ .name }}</a>{{ with .partner }} &amp; <a href="{{ .url }}">{{ .name }}</a>{{ end }}</li>
+        {{ end }}
+      </ul>
       <a href="#main">Back to the map</a>
     </section>
   {{ end }}
