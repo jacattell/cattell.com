@@ -133,7 +133,11 @@ test("week notes: titles, dates, newest first, and older/newer links", () => {
   assert.match(note, /<h1>Week 47, 2026<\/h1>/);
   assert.match(note, /Week starting <time datetime="2026-11-16">Monday 16 November 2026<\/time>/);
   assert.match(note, /<a class="pager-older" href="\/week-notes\/2026\/46\/" rel="prev"><span class="pager-label">Older<\/span> Week 46, 2026<\/a>/);
-  const year = Math.max(...fs.readdirSync("content/week-notes").filter((d) => /^\d{4}$/.test(d)).map(Number));
+  const yearsWithNotes = fs.readdirSync("content/week-notes")
+    .filter((d) => /^\d{4}$/.test(d))
+    .filter((d) => fs.readdirSync(`content/week-notes/${d}`).some((f) => /^\d+\.md$/.test(f)))
+    .map(Number);
+  const year = Math.max(...yearsWithNotes);
   const week = Math.max(...fs.readdirSync(`content/week-notes/${year}`).map((f) => f.match(/^(\d+)\.md$/)).filter(Boolean).map((m) => Number(m[1])));
   assert.doesNotMatch(page(`/week-notes/${year}/${week}/`), /pager-newer/, "the newest note has no newer link");
   assert.match(page("/week-notes/2026/46/"), /<a class="pager-newer" href="\/week-notes\/2026\/47\/" rel="next"><span class="pager-label">Newer<\/span> Week 47, 2026<\/a>/);
